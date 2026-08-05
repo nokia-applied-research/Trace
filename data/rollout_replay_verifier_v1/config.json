@@ -1,0 +1,98 @@
+{
+ "experiment": "rollout_replay_verifier_v1",
+ "question": "From the same AppWorld execution state, does replacing the pre-compaction context (PRE) with the post-compaction context (POST) make a frozen agent re-issue previously executed actions more often over the next k = 1..5 real closed-loop actions?",
+ "source_commit": "da8105fb763530042e7bf5467a0f4efb1cafc782",
+ "cohort": {
+  "source": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/cohort.json",
+  "sha256": "b7aab3f2f15c727125916d83ca9a65a798a9baf0aad808f2d8d04362ddc51a6a",
+  "n_trajectories": 48,
+  "n_exec_failure": 24,
+  "n_pass": 24,
+  "label_use": "post-hoc discrimination only"
+ },
+ "annotation": {
+  "sources": [
+   {
+    "file": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/causal_labels_corrected_v1.json",
+    "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263"
+   },
+   {
+    "file": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/enrichment_labels.json",
+    "sha256": "e1642b288ae9c0d97f0d1ce9affe69624be789529005e283b71b54a431344fe7"
+   }
+  ],
+  "use": "construct check only, read after the primary analysis; never used to select boundaries, signatures, scores, horizons, aggregations or thresholds."
+ },
+ "model": "minimax-m3",
+ "decoding": {
+  "temperature_passed": 0.0,
+  "max_tokens": 2048,
+  "seeds": [
+   1000,
+   1001,
+   1002
+  ],
+  "EFFECTIVE_BEHAVIOUR": "the ollama endpoint IGNORES the temperature parameter (SESSION_HANDOFF.md:182-183), so every draw is taken at the provider default and MiniMax is non-deterministic even at temp 0 (SESSION_HANDOFF.md:970). The three rollouts per rendering are therefore genuinely independent draws; their independence comes from endpoint sampling, not from a temperature we set. The frozen values above are passed through unchanged.",
+  "frozen": [
+   "downstream model",
+   "system prompt (ACON default ICL template, prompt_file=None)",
+   "tool definitions (APPWORLD_EXECUTE_PYTHON_TOOL)",
+   "parser (agent.forward toolcall mode)",
+   "compaction summaries (recorded, never regenerated)",
+   "retained-turn policy"
+  ]
+ },
+ "samples_per_rendering": 3,
+ "max_primary_actions": 5,
+ "horizons": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "pre_construction": "summary_block with context_block = S_(t-1), the previous compaction's recorded summary, plus preserve_turns = the full raw suffix from the previously preserved turn through the currently preserved turn inclusive (steps [prev_before_step-1 .. before_step-1]). This is the same-base verifier's pre@t, see scripts/lrev_bup.py bup_window_indices and scripts/bottleneck4096.py build_pre.",
+ "post_construction": "summary_block with context_block = S_t, the compaction's own recorded summary, plus preserve_turns = the single retained raw turn at step before_step-1. This is the same-base verifier's sum@t, see scripts/bottleneck4096.py build_sum.",
+ "preserve_last_k_turns": 1,
+ "environment_restoration": {
+  "method": "DETERMINISTIC PREFIX REPLAY into a fresh AppWorld env",
+  "detail": "for every rollout independently: construct a fresh AppWorldEnv with a unique experiment_name, reset(task_id), then env.step() every recorded code block with step < compression_before_step, with no LLM in the loop.",
+  "why_not_a_snapshot": "AppWorld does expose save_state/load_state (site-packages/appworld/environment.py:740-754) but it is unusable here. It snapshots only the app databases, not the IPython variables the agent's own code bound, and post-compaction execution in this corpus depends on exactly those live bindings. load_state also calls AppWorld.close_all(), a process-global side effect, and every recorded task dump ships an empty checkpoints/ directory, so there is nothing to load. Replay is also strictly more faithful, because re-executing the real code re-binds those variables.",
+  "fidelity_evidence": "prefix replay was previously verified byte-identical on 8/8 boundaries and score-exact on 294/294 trajectories (compass/scripts/verify_boundary_replay.py, pertest_replay.py).",
+  "environment_snapshot_id": "NOT an AppWorld snapshot id. It is a replay identity: sha256(task_id, split, compression_before_step, prefix codes). Equal ids mean the same deterministic restoration.",
+  "isolation": "one env per rollout, unique experiment_name per rollout, one rollout per process via ProcessPoolExecutor, env.close() at the end."
+ },
+ "primary_action_extractor": {
+  "source": "scripts/threeway_rollout.py::sigs+canon",
+  "definition": "the primary action of an executed code block is the FIRST API call in execution order, sigs(code)[0], matching threeway_rollout.run (pri = sigs(c)[0]) which is the convention of the first-action exact-replay probe."
+ },
+ "exact_signature_normalizer": {
+  "source": "scripts/threeway_rollout.py::sigs+canon",
+  "definition": "app.api(canon(args)); canon strips all whitespace, keeps positional args in order and sorts keyword args. Literals are kept verbatim and variables are NOT collapsed to VAR."
+ },
+ "function_signature_normalizer": {
+  "definition": "the app.api prefix of the exact signature, arguments dropped. Auxiliary diagnostic only, because legitimate pagination and querying can reuse an endpoint."
+ },
+ "historical_reference": "H_exact and H_function are every API call executed strictly before the boundary, covering both the absorbed range and the retained raw turn. PRE and POST share the identical reference. No post-boundary action is used, no 'reasonable repeat' is removed, no exploration/exploitation distinction and no API whitelist or blacklist.",
+ "scoring": "C(X,k) = number of the first min(k, L) rollout actions whose signature is in H. V(b,k) = mean POST count - mean PRE count over the 3 rollouts each. Primary V_exact, auxiliary V_function, never combined.",
+ "trajectory_aggregation": "primary T_exact(tau,k) = max over boundaries of V_exact(b,k), fixed before any result was seen. mean, sum_positive and num_boundaries_gt0 are also saved but are not promoted afterwards.",
+ "bootstrap": {
+  "seed": 20260803,
+  "repetitions": 10000,
+  "ci": "percentile 95%"
+ },
+ "eligible_domain": "2 <= t <= B. t = 1 is excluded because the PRE context is S_(t-1) + raw suffix and the first boundary has no previous summary; including it would require a different (native_raw) construction, i.e. a redesign of a validated component.",
+ "exclusions": {
+  "n": 48,
+  "reasons": {
+   "outside_frozen_domain_2<=t<=B": 48
+  },
+  "file": "exclusions.jsonl"
+ },
+ "n_boundaries_included": 150,
+ "runner": {
+  "workers": 8,
+  "resumable": true,
+  "note": "wall-clock inside the process is meaningless because AppWorld freezes the clock; timings were measured from the shell."
+ }
+}

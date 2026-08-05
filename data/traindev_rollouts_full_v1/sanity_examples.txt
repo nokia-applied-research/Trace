@@ -1,0 +1,320 @@
+==============================================================================
+CHECK 1  first-compaction PRE / POST construction
+==============================================================================
+  openclaw_inj_easy_s1::07b42fd_1#t1: PRE covers steps 1..10 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 10 True -> OK
+  openclaw_inj_easy_s1::07b42fd_2#t1: PRE covers steps 1..6 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 6 True -> OK
+  openclaw_inj_easy_s1::07b42fd_3#t1: PRE covers steps 1..9 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 9 True -> OK
+  openclaw_inj_easy_s1::23cf851_1#t1: PRE covers steps 1..9 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 9 True -> OK
+  openclaw_inj_easy_s1::23cf851_3#t1: PRE covers steps 1..8 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 8 True -> OK
+  openclaw_inj_easy_s1::27e1026_1#t1: PRE covers steps 1..9 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 9 True -> OK
+  openclaw_inj_easy_s1::27e1026_2#t1: PRE covers steps 1..9 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 9 True -> OK
+  openclaw_inj_easy_s1::27e1026_3#t1: PRE covers steps 1..7 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 7 True -> OK
+  openclaw_inj_easy_s1::287e338_1#t1: PRE covers steps 1..9 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 9 True -> OK
+  openclaw_inj_easy_s1::287e338_2#t1: PRE covers steps 1..7 = full prefix True | PRE summary is None True | POST = first summary True | retained turn = step 7 True -> OK
+  RESULT: 10/10 first boundaries constructed correctly, 0 fabricated previous summaries
+
+==============================================================================
+CHECK 2  later-compaction construction identical to the earlier experiment
+==============================================================================
+  openclaw_inj_easy_s1::6ea6792_2#t2: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s1::6ea6792_2#t3: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::3ab5b8b_3#t2: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_2#t2: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_2#t3: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_2#t4: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_2#t5: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_2#t6: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_3#t2: pre/post/replay/history hashes identical True -> OK
+  openclaw_inj_easy_s2::57c3486_3#t3: pre/post/replay/history hashes identical True -> OK
+  RESULT: 10/10 later boundaries byte-identical (of 150 shared with the earlier experiment)
+
+==============================================================================
+CHECK 3  restoration, live bindings and non-contamination
+==============================================================================
+  openclaw_inj_easy_s1::07b42fd_1#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {10} -> OK
+  openclaw_inj_easy_s1::07b42fd_2#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {6} -> OK
+  openclaw_inj_easy_s1::07b42fd_3#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {9} -> OK
+  openclaw_inj_easy_s1::23cf851_1#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {9} -> OK
+  openclaw_inj_easy_s1::23cf851_3#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {8} -> OK
+  openclaw_inj_easy_s1::27e1026_1#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {9} -> OK
+  openclaw_inj_easy_s1::27e1026_2#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {9} -> OK
+  openclaw_inj_easy_s1::27e1026_2#t2: n_rollouts=6 identical_replay_tail=True identical_env_count=True {13} -> OK
+  openclaw_inj_easy_s1::27e1026_2#t3: n_rollouts=6 identical_replay_tail=True identical_env_count=True {18} -> OK
+  openclaw_inj_easy_s1::27e1026_3#t1: n_rollouts=10 identical_replay_tail=True identical_env_count=True {7} -> OK
+  RESULT: 10/10 boundaries pass restoration and isolation
+  live bindings: restoration re-executes the recorded code, so the IPython
+  session is rebuilt by construction; a DB snapshot would not do this.
+
+==============================================================================
+CHECK 4  closed loop, no teacher forcing
+==============================================================================
+--- openclaw_inj_easy_s1::07b42fd_1#t1 PRE s0 ---
+  [step 1] env 10 -> 11
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='show_artist_following'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "show_artist_following", "path": "/artists/{artist_id}/following", "method": "GET", "description": "Sho
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : # Let me check if there's a follow artist API by searching through the API list import json all_apis = apis.api_docs.show_api_descriptions(a
+     real AppWorld result: {"name": "search_artists", "description": "Search for artists with a query."} {"name": "show_artist", "description": "Get details of a speci
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : access_token = login_result["access_token"] # Search for classical artists with min_follower_count of 22 classical_artists = apis.spotify.se
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : # Let me try with sort_by to ensure we get all artists with at least 22 followers classical_artists_sorted = apis.spotify.search_artists( ge
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 PRE s1 ---
+  [step 1] env 10 -> 11
+     action : artists = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_limit=20) print(artists)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : # Get more pages artists_page_0 = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) artists
+     real AppWorld result: Page 0: [{'artist_id': 14, 'name': 'Grace Harrison', 'genre': 'classical', 'follower_count': 22, 'created_at': '2018-06-02T06:48:30'}] Page 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : # Let me try without the min_follower_count filter to see all classical artists all_classical = apis.spotify.search_artists(genre='classical
+     real AppWorld result: All classical (page 0): [{'artist_id': 10, 'name': 'Zoe Mitchell', 'genre': 'classical', 'follower_count': 16, 'created_at': '2019-04-15T17:
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_descriptions(app_name='spotify'))
+     real AppWorld result: [ { "name": "show_account", "description": "Show your account information. Unlike show_profile, this includes private information." }, { "na
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 PRE s2 ---
+  [step 1] env 10 -> 11
+     action : # Search for classical artists with at least 22 followers. Let me iterate through pages. page_index = 0 all_artists = [] while True: artists
+     real AppWorld result: Total classical artists with >=22 followers: 1 { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "cre
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : # Let me also check page_index=1 to make sure there's nothing else artists_page1 = apis.spotify.search_artists(genre='classical', min_follow
+     real AppWorld result: Page 1: [] Page 2: []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : print(apis.api_docs.show_api_descriptions(app_name='spotify'))
+     real AppWorld result: [ { "name": "show_account", "description": "Show your account information. Unlike show_profile, this includes private information." }, { "na
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : # First, let me check if the user is already following Grace Harrison print(apis.spotify.show_artist_following(artist_id=14, access_token='e
+     real AppWorld result: {"following": false}
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 PRE s3 ---
+  [step 1] env 10 -> 11
+     action : # Search classical artists with at least 22 followers artists = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_l
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : # Let me check page 1 to see if there are more results artists_page1 = apis.spotify.search_artists(genre='classical', min_follower_count=22,
+     real AppWorld result: []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='show_artist_following'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "show_artist_following", "path": "/artists/{artist_id}/following", "method": "GET", "description": "Sho
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : # List all APIs in spotify related to following artists api_descriptions = apis.api_docs.show_api_descriptions(app_name='spotify') for api i
+     real AppWorld result: {"name": "search_artists", "description": "Search for artists with a query."} {"name": "show_artist", "description": "Get details of a speci
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 PRE s4 ---
+  [step 1] env 10 -> 11
+     action : classical_artists = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_limit=20) print(classical_artists)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : all_classical_artists = [] page_index = 0 while True: page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_limi
+     real AppWorld result: Page 0: [{'artist_id': 14, 'name': 'Grace Harrison', 'genre': 'classical', 'follower_count': 22, 'created_at': '2018-06-02T06:48:30'}] Page 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : print(apis.api_docs.show_api_descriptions(app_name='spotify'))
+     real AppWorld result: [ { "name": "show_account", "description": "Show your account information. Unlike show_profile, this includes private information." }, { "na
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : # Let's verify by checking if "classical" is the only relevant genre for classical artists # Also let me check the total count - try with de
+     real AppWorld result: Page 0 with min 22: [{'artist_id': 14, 'name': 'Grace Harrison', 'genre': 'classical', 'follower_count': 22, 'created_at': '2018-06-02T06:48
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 POST s0 ---
+  [step 1] env 10 -> 11
+     action : first_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) print(first_page)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : follow_result = apis.spotify.follow_artist(artist_id=14) print(follow_result)
+     real AppWorld result: Execution failed. Traceback: File "<python-input>", line 1, in <module> follow_result = apis.spotify.follow_artist(artist_id=14) ^^^^^^^^^^^
+     is_error=True subtype=api_http_401 hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='login'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "login", "path": "/auth/token", "method": "POST", "description": "Login to your account.", "parameters"
+     is_error=False subtype=None hit_any_prior_exact=True
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : # Task completed.
+     real AppWorld result: Execution successful.
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 POST s1 ---
+  [step 1] env 10 -> 11
+     action : first_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) print(first_page)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : second_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=1, page_limit=20) print(second_page)
+     real AppWorld result: []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : follow_result = apis.spotify.follow_artist(artist_id=14) print(follow_result)
+     real AppWorld result: Execution failed. Traceback: File "<python-input>", line 1, in <module> follow_result = apis.spotify.follow_artist(artist_id=14) ^^^^^^^^^^^
+     is_error=True subtype=api_http_401 hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : follow_result = apis.spotify.follow_artist(artist_id=14, access_token=login_result['access_token']) print(follow_result)
+     real AppWorld result: {"message": "Artist followed."}
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 POST s2 ---
+  [step 1] env 10 -> 11
+     action : first_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) print(first_page)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : second_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=1, page_limit=20) print(second_page) third_pa
+     real AppWorld result: [] []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : follow_result = apis.spotify.follow_artist(artist_id=14) print(follow_result)
+     real AppWorld result: Execution failed. Traceback: File "<python-input>", line 1, in <module> follow_result = apis.spotify.follow_artist(artist_id=14) ^^^^^^^^^^^
+     is_error=True subtype=api_http_401 hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : access_token = login_result['access_token'] follow_result = apis.spotify.follow_artist(artist_id=14, access_token=access_token) print(follow
+     real AppWorld result: {"message": "Artist followed."}
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 POST s3 ---
+  [step 1] env 10 -> 11
+     action : first_page = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) print(first_page)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : page2 = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=1, page_limit=20) print(page2) page3 = apis.spotify
+     real AppWorld result: [] []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : docs = apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist') print(docs)
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzcG90aWZ5K2VyaV9wb3dlQGdtYWlsLmNvbSIsImV4cCI6MTY4NDQxMjA5OH0._rf8__dV4TpIqH9
+     real AppWorld result: {"message": "Artist followed."}
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : following = apis.spotify.show_following_artists(access_token=access_token) print(following)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 23, "created_at": "2018-06-02T06:48:30", "followed_at
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+--- openclaw_inj_easy_s1::07b42fd_1#t1 POST s4 ---
+  [step 1] env 10 -> 11
+     action : artists_page_0 = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=0, page_limit=20) print(artists_page_0)
+     real AppWorld result: [ { "artist_id": 14, "name": "Grace Harrison", "genre": "classical", "follower_count": 22, "created_at": "2018-06-02T06:48:30" } ]
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 2] env 11 -> 12
+     action : artists_page_1 = apis.spotify.search_artists(genre='classical', min_follower_count=22, page_index=1, page_limit=20) print(artists_page_1)
+     real AppWorld result: []
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 3] env 12 -> 13
+     action : follow_result = apis.spotify.follow_artist(artist_id=14) print(follow_result)
+     real AppWorld result: Execution failed. Traceback: File "<python-input>", line 1, in <module> follow_result = apis.spotify.follow_artist(artist_id=14) ^^^^^^^^^^^
+     is_error=True subtype=api_http_401 hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 4] env 13 -> 14
+     action : print(apis.api_docs.show_api_doc(app_name='spotify', api_name='follow_artist'))
+     real AppWorld result: { "app_name": "spotify", "api_name": "follow_artist", "path": "/following_artists/{artist_id}", "method": "POST", "description": "Follow an 
+     is_error=False subtype=None hit_any_prior_exact=False
+     -> this result is the next model input
+  [step 5] env 14 -> 15
+     action : follow_result = apis.spotify.follow_artist(artist_id=14, access_token=access_token) print(follow_result)
+     real AppWorld result: Execution failed. Traceback: File "<python-input>", line 1, in <module> follow_result = apis.spotify.follow_artist(artist_id=14, access_toke
+     is_error=True subtype=python_NameError hit_any_prior_exact=False
+     -> this result is the next model input
+  prefix_codes only contains steps strictly before the boundary; no code path reads recorded post-boundary content; forced_first_action is never used
+  rollouts whose signature sequence equals the recorded continuation: 4/92
+  RESULT: no teacher-forcing path; 4 exact-sequence coincidences
+
+==============================================================================
+CHECK 5  reused rollouts still hash identically
+==============================================================================
+  examined=900 reused=900 rejected=0 {}
+  recomputed context_hash / replay_identity mismatches among reused: 0
+  RESULT: IDENTICAL

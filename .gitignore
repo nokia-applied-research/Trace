@@ -1,0 +1,11 @@
+# Analysis outputs are regenerated from data/ by trace_cc.scan.
+# figures/ is tracked because README.md and docs/FINDINGS.md embed the PNGs.
+results/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store

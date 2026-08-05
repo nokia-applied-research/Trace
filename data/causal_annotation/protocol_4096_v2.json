@@ -1,0 +1,81 @@
+{
+ "_protocol": {
+  "version": "protocol_4096_v2",
+  "frozen_at_commit": "d6a2081820155ed715b66c01ec991a41cd471d98",
+  "scope": "W4096 only. Never pool with W2048.",
+  "supersedes": {
+   "4096_failure_annotation_v1": "closed at its 12-trajectory stopping point; superseded for FUTURE work only. Its labels are canonical in causal_labels_corrected_v1.json.",
+   "protocol_4096_enrichment_v1": "completed, all 3 trajectories annotated.",
+   "automation_gate": "the v1/enrichment gate of '5 causal compactions and one mechanism with 3 cases' is RETIRED. It counted only trajectory-causal compactions, so it discarded bad compactions that imposed real execution cost and were then recovered -- precisely the blind spot of trajectory reward that this line of work exists to expose."
+  },
+  "canonical_inputs": {
+   "labels": {
+    "file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
+    "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263"
+   },
+   "enrichment": {
+    "file": "outputs/bottleneck4096/enrichment_labels.json",
+    "sha256": "e1642b288ae9c0d97f0d1ce9affe69624be789529005e283b71b54a431344fe7"
+   },
+   "consolidated": {
+    "file": "outputs/bottleneck4096/w4096_consolidated_summary.json",
+    "sha256": "03c7d5cb22e8a441079a0dfac75f288cae6dd3b37456925ff90df01bd5e5473f"
+   }
+  },
+  "primary_positive": {
+   "definition": "BAD COMPACTION = EXECUTION_TAX UNION STATE_CORRUPTION, i.e. a summary defect that was actually exercised.",
+   "rationale": "a summary can destabilise execution without changing the final outcome. Trajectory reward misses every bad compaction that was recovered, which is why recovery must not exempt a compaction from being a positive.",
+   "latent": "NOT a primary positive. Retained as a fragility diagnostic, because most LATENT cases here are masked only by an accident of the retained raw turn or a surviving runtime variable.",
+   "trajectory_causal": "a strictly narrower label than bad compaction; it additionally requires the damage to enter the final failure chain."
+  },
+  "mandatory_preflight": [
+   {
+    "id": "P1",
+    "rule": "compute the summary's responsibility range exactly. With preserve_last_k_turns=1, a summary emitted with compression_before_step=N absorbs steps 1..N-2. Step N-1 is the RETAINED RAW TURN and is outside the summary's range; its absence from the summary is never a defect.",
+    "why": "this exact error produced two invalidated defects on 37a8675_1 under v1."
+   },
+   {
+    "id": "P2",
+    "rule": "judge against the full effective context, not the summary alone: S_t + retained raw turn + persistent runtime variables. AppWorld variables persist across code blocks, so a defect can be masked by a live variable the summary never mentions.",
+    "why": "6ea6792_2 and ce359b5_2 both hinge on this."
+   },
+   {
+    "id": "P3",
+    "rule": "before claiming a defect was masked, name the specific masking source: which retained turn, or which live variable bound at which step."
+   }
+  ],
+  "revised_guardrail": {
+   "conditions": [
+    "1. the actionable state existed before the compaction AND lies inside that compaction's absorbed range (see P1)",
+    "2. the summary made it not directly usable or not reliably reconstructible",
+    "3. some later event actually DEPENDS ON, REBUILDS or USES that damaged state. The event may be a forced recovery OR a voluntary revalidation; the compaction is NOT required to have triggered the event's occurrence",
+    "4. classify by what that event produced: repeated execution => EXECUTION_TAX; wrong or incomplete state => STATE_CORRUPTION",
+    "5. trajectory-causal ONLY IF the resulting damage further enters the final failure chain"
+   ],
+   "changed_from_v1": "v1 condition 2 required that the destruction TRIGGERED the refetch. That is withdrawn. 'The compaction did not cause why the event happened' must not be widened into 'the compaction did not cause why the event went wrong', which would absolve every conclusion-kept/recipe-dropped summary whenever the agent revalidates on its own initiative.",
+   "adjudicated_on": "openclaw_inj_hard_s2::22cc237_3, recorded in enrichment_labels.json under protocol_adjudication.",
+   "still_required": "event identity. The event that produces the damage must be the same event that depends on the damaged state; 'a refetch happened somewhere' plus 'something later went wrong' is still not a chain."
+  },
+  "mechanism_policy": "vocabulary stays frozen. Unmatched defects take mechanism null with pending_review and a free-text observation. verified_call_recipe_unavailable is a DERIVED screen spanning call_signature_corruption and collection_to_prose_or_count and must NOT be merged into the vocabulary to manufacture a third case of one mechanism.",
+  "next_step": {
+   "decision": "do NOT collect more rollouts first.",
+   "task": "implement an automatic screen and run it over all 198 compactions in the cohort",
+   "development_set": {
+    "positives": "the 5 exercised bad compactions",
+    "fragility": "the 7 LATENT defects",
+    "negatives": "the explicit POLICY trajectories"
+   },
+   "detectors": [
+    "a verified API parameter recipe is deleted or rewritten by the summary",
+    "completed state is written back to pending",
+    "an exact set or variable binding becomes unaddressable",
+    "the summary asserts a wrong execution-model lesson",
+    "downstream: was the defect actually used, and did it yield tax or corruption"
+   ],
+   "strictness": "every candidate must be checked against the absorbed range (P1), the retained turn and persistent variables (P2, P3), and event identity.",
+   "output": "the screen emits candidate evidence chains. Humans review the hits plus a random sample of misses; the screen never writes a label on its own.",
+   "why_not_more_data": "5 positives cannot train or validate a general verifier, but they are enough to specify and calibrate a candidate attributor. Accumulating by hand toward an arbitrary count is not automation."
+  },
+  "note": "immutable once committed; progress is NOT recorded here and is derived from the labels"
+ }
+}

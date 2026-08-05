@@ -1,0 +1,16 @@
+# Analysis and figures. This is all you need to reproduce every result in
+# docs/FINDINGS.md from the frozen data in data/.
+#
+# The core of the project (trace_cc.core, trace_cc.verifier, trace_cc.stats, trace_cc.scan,
+# trace_cc.analyze, trace_cc.collect.boundaries, trace_cc.collect.checks) is standard library
+# only -- no NumPy, no SciPy, no pandas. Bootstrap and the exact paired tests are
+# implemented directly so that results do not depend on a BLAS build or a SciPy
+# version. matplotlib is needed only by trace_cc.plots.
+#
+# Every dependency is open source; see docs/DEPENDENCIES.md for licenses.
+
+matplotlib>=3.7,<4        # PSF-based matplotlib license (BSD-compatible)
+
+# Optional, only for running the test suite with pytest. Both test files also
+# run standalone with plain python, so this is not required.
+# pytest>=7.0

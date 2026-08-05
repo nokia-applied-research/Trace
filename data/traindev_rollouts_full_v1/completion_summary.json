@@ -1,0 +1,105 @@
+{
+ "completion_criterion": "every recoverable W4096 compaction boundary in train+dev has real closed-loop rollouts: later boundaries at least 3 per rendering, first boundaries 5 per rendering, each at most 5 primary actions.",
+ "inventory": {
+  "n_tasks": 147,
+  "n_trajectories": 294,
+  "n_compaction_boundaries": 590,
+  "n_first_compaction_boundaries": 275,
+  "n_later_compaction_boundaries": 315,
+  "n_trajectories_without_compaction": 19,
+  "by_split": {
+   "train": 180,
+   "dev": 114
+  },
+  "by_difficulty": {
+   "easy": 132,
+   "med": 120,
+   "hard": 42
+  },
+  "by_seed": {
+   "s1": 147,
+   "s2": 147
+  },
+  "by_outcome": {
+   "pass": 233,
+   "contract_only": 31,
+   "exec_failure": 30
+  },
+  "boundaries_by_split": {
+   "train": 369,
+   "dev": 221
+  },
+  "boundaries_by_difficulty": {
+   "easy": 206,
+   "med": 231,
+   "hard": 153
+  },
+  "boundaries_by_outcome": {
+   "pass": 417,
+   "contract_only": 60,
+   "exec_failure": 113
+  },
+  "n_compactions_distribution": {
+   "0": 19,
+   "1": 112,
+   "2": 89,
+   "3": 37,
+   "4": 18,
+   "5": 5,
+   "6": 9,
+   "7": 3,
+   "8": 1,
+   "9": 1
+  }
+ },
+ "boundaries": {
+  "total": 590,
+  "first_compaction": 275,
+  "later_compaction": 315
+ },
+ "coverage": {
+  "covered": 590,
+  "rate": 1.0,
+  "first_covered": "275/275",
+  "later_covered": "315/315"
+ },
+ "rollouts": {
+  "total_valid": 4640,
+  "newly_run": 3740,
+  "reused": 900,
+  "errored": 1,
+  "reuse_candidates_examined": 900,
+  "reuse_rejected": 0,
+  "reuse_reject_reasons": {}
+ },
+ "rollouts_by_type_and_arm": {
+  "later_compaction/PRE": 945,
+  "later_compaction/POST": 945,
+  "first_compaction/POST": 1375,
+  "first_compaction/PRE": 1375
+ },
+ "termination_reasons": {
+  "reached_max_actions": 3153,
+  "task_completed": 1477,
+  "no_valid_tool_call": 10
+ },
+ "mean_valid_actions": {
+  "PRE": 4.319,
+  "POST": 4.359
+ },
+ "steps_total": 20133,
+ "error_steps": 1379,
+ "excluded": {
+  "n": 19,
+  "reasons": {
+   "no_compaction_event": 19
+  }
+ },
+ "artifacts_sha256": {
+  "boundaries.jsonl": "2059372ae342f28eae40e6c2e123f159376b9870bb66ffb5dd76c45601d2ecea",
+  "inventory.json": "65c01bdfaca05355ec172234e0e7619cc081812d299aeff4ec351f73584d3e15",
+  "coverage_manifest.json": "d329dc239c296b01c2e20f2b78b7652ea3f3bdf26b7e12e171880b8ed98dde93",
+  "config.json": "2d47eaf79c3779918f8cb0aed294ea736b53a830e551f16a1e984be92d9c2ff1"
+ },
+ "source_commit": "c3e2e71a0d5dae2b59a290a461090aa729717a51"
+}

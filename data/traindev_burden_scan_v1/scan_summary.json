@@ -1,0 +1,169 @@
+{
+ "_note": "Full traindev scan of the frozen blocked-or-refetch burden. No new sampling and no change to the verifier; tables are plot-ready.",
+ "source": {
+  "rollouts": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/traindev_rollouts_full_v1/rollouts.jsonl",
+  "boundaries": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/traindev_rollouts_full_v1/boundaries.jsonl",
+  "boundaries_sha256": "2059372ae342f28eae40e6c2e123f159376b9870bb66ffb5dd76c45601d2ecea"
+ },
+ "commit": "d6faffd435a406b3494e08666e06f6fb9587e357",
+ "n_boundaries": 590,
+ "n_steps": 20133,
+ "n_rollouts": 4640,
+ "by_boundary_type": {
+  "first_compaction": 275,
+  "later_compaction": 315
+ },
+ "by_split": {
+  "train": 369,
+  "dev": 221
+ },
+ "by_outcome": {
+  "pass": 417,
+  "contract_only": 60,
+  "exec_failure": 113
+ },
+ "headline_all": {
+  "k1": {
+   "blocked": {
+    "mean_delta": 0.10847457627118644,
+    "ci": [
+     0.08553672316384181,
+     0.13175141242937854
+    ],
+    "ci_excludes_zero": true
+   },
+   "refetch": {
+    "mean_delta": 0.0311864406779661,
+    "ci": [
+     0.004971751412429379,
+     0.05785310734463277
+    ],
+    "ci_excludes_zero": true
+   },
+   "union": {
+    "mean_delta": 0.13050847457627118,
+    "ci": [
+     0.10124293785310734,
+     0.16
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "k2": {
+   "blocked": {
+    "mean_delta": 0.16192090395480227,
+    "ci": [
+     0.1310734463276836,
+     0.1935593220338983
+    ],
+    "ci_excludes_zero": true
+   },
+   "refetch": {
+    "mean_delta": 0.10158192090395479,
+    "ci": [
+     0.06418079096045198,
+     0.13977401129943504
+    ],
+    "ci_excludes_zero": true
+   },
+   "union": {
+    "mean_delta": 0.24531073446327686,
+    "ci": [
+     0.20011299435028249,
+     0.2905084745762712
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "k3": {
+   "blocked": {
+    "mean_delta": 0.2128813559322034,
+    "ci": [
+     0.17570621468926553,
+     0.2514124293785311
+    ],
+    "ci_excludes_zero": true
+   },
+   "refetch": {
+    "mean_delta": 0.16146892655367232,
+    "ci": [
+     0.11615819209039548,
+     0.20757062146892655
+    ],
+    "ci_excludes_zero": true
+   },
+   "union": {
+    "mean_delta": 0.3456497175141243,
+    "ci": [
+     0.28858757062146895,
+     0.4033898305084746
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "k4": {
+   "blocked": {
+    "mean_delta": 0.24350282485875704,
+    "ci": [
+     0.20045197740112994,
+     0.28757062146892653
+    ],
+    "ci_excludes_zero": true
+   },
+   "refetch": {
+    "mean_delta": 0.21954802259887005,
+    "ci": [
+     0.1648587570621469,
+     0.27559322033898304
+    ],
+    "ci_excludes_zero": true
+   },
+   "union": {
+    "mean_delta": 0.42689265536723164,
+    "ci": [
+     0.3585310734463277,
+     0.49627118644067797
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "k5": {
+   "blocked": {
+    "mean_delta": 0.2798870056497175,
+    "ci": [
+     0.23389830508474577,
+     0.3270056497175141
+    ],
+    "ci_excludes_zero": true
+   },
+   "refetch": {
+    "mean_delta": 0.2774011299435028,
+    "ci": [
+     0.21468926553672316,
+     0.34135593220338983
+    ],
+    "ci_excludes_zero": true
+   },
+   "union": {
+    "mean_delta": 0.5091525423728813,
+    "ci": [
+     0.43175141242937853,
+     0.5880225988700565
+    ],
+    "ci_excludes_zero": true
+   }
+  }
+ },
+ "error_totals": {
+  "PRE": 371,
+  "POST": 1008
+ },
+ "files": [
+  "boundary_wide.csv",
+  "boundary_long.csv",
+  "step_level.csv",
+  "curves.csv",
+  "marginal.csv",
+  "error_subtypes.csv"
+ ]
+}

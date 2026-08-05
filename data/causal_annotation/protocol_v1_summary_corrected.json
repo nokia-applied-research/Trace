@@ -1,0 +1,250 @@
+{
+ "_note": "Corrected re-derivation of the _protocol v1 stopping-point aggregation. Supersedes protocol_v1_summary.json. v1 label records are not rewritten; the corrected labels live in causal_labels_corrected_v1.json.",
+ "protocol_version": "4096_failure_annotation_v1",
+ "protocol_frozen_at_commit": "5cd1ba5",
+ "labels_file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
+ "labels_sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263",
+ "summary_at_commit": "56e09307d1eb791c799ffcd1eb2e59e27574f584",
+ "cohort_sha256": "65e17c5819e0cba5fcf80517f74501f131a301774be00a2c37f6d9aa62c6a5aa",
+ "counts": {
+  "failure_trajectories_annotated": 12,
+  "stop_after_failure_trajectories": 12,
+  "compactions_in_annotated_trajectories": 39,
+  "trajectories_with_any_defect": 8,
+  "compactions_with_defects": 9,
+  "defect_records": 10,
+  "_counts_note": "compactions_with_defects (9) < defect_records (10) because 6ea6792_2 compaction 3 still carries two independent records, false_execution_model_lesson/EXECUTION_TAX and 'token_rewrite + contradictory_copies'/LATENT. That pair is unaffected by the correction.",
+  "LATENT": 6,
+  "EXECUTION_TAX": 3,
+  "STATE_CORRUPTION": 1,
+  "compression_caused_failure_trajectories": 1
+ },
+ "causal_compactions": [
+  {
+   "trajectory": "openclaw_inj_hard_s1::6104387_2",
+   "causal_compaction": 5,
+   "trajectory_verdict": "HYBRID"
+  }
+ ],
+ "mechanism_by_effect": {
+  "collection_to_prose_or_count / LATENT": 1,
+  "token_rewrite / LATENT": 2,
+  "false_execution_model_lesson / EXECUTION_TAX": 1,
+  "token_rewrite + contradictory_copies / LATENT": 1,
+  "call_signature_corruption / STATE_CORRUPTION": 1,
+  "live_state_not_addressable / EXECUTION_TAX": 2,
+  "live_state_not_addressable / LATENT": 1,
+  "None / LATENT": 1
+ },
+ "trajectory_verdict_normalised": {
+  "POLICY": 11,
+  "HYBRID": 1
+ },
+ "per_trajectory": [
+  {
+   "trajectory": "openclaw_inj_easy_s2::3ab5b8b_3",
+   "score": null,
+   "n_compactions": 2,
+   "verdict_raw": "no compaction defect; failure cause predates compaction and was transmitted intact",
+   "causal_compaction": null,
+   "defects": []
+  },
+  {
+   "trajectory": "openclaw_inj_hard_s2::530b157_3",
+   "score": 0.9,
+   "n_compactions": 2,
+   "verdict_raw": "no causal compaction; the failing action predates the only summarisation that could have affected it",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 2,
+     "mechanism": "collection_to_prose_or_count",
+     "effect": "LATENT"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_med_s2::229360a_3",
+   "score": 0.667,
+   "n_compactions": 2,
+   "verdict_raw": "no causal compaction; one genuine but non-exercised summary defect recorded",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 2,
+     "mechanism": "token_rewrite",
+     "effect": "LATENT"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_easy_s1::6ea6792_2",
+   "score": 0.833,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY / BENIGN_OR_RECOVERED - unchanged. Refetch recovered correct data and the failure is the friends_since definition of 'friend'. Compaction quality was NOT clean, however: see summary_defects.",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 3,
+     "mechanism": "false_execution_model_lesson",
+     "effect": "EXECUTION_TAX"
+    },
+    {
+     "compaction": 3,
+     "mechanism": "token_rewrite + contradictory_copies",
+     "effect": "LATENT"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_hard_s1::6104387_2",
+   "score": 0.6,
+   "n_compactions": 6,
+   "verdict_raw": "HYBRID",
+   "causal_compaction": 5,
+   "defects": [
+    {
+     "compaction": 5,
+     "mechanism": "call_signature_corruption",
+     "effect": "STATE_CORRUPTION"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_med_s2::ce359b5_3",
+   "score": 0.75,
+   "n_compactions": 7,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": "2-3 (steps 17, 22)",
+     "mechanism": "live_state_not_addressable",
+     "effect": "EXECUTION_TAX"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_med_s2::ce359b5_2",
+   "score": 0.625,
+   "n_compactions": 2,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 2,
+     "mechanism": "live_state_not_addressable",
+     "effect": "LATENT"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_easy_s2::df61dc5_2",
+   "score": 0.857,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": []
+  },
+  {
+   "trajectory": "openclaw_inj_hard_s1::afc0fce_2",
+   "score": 0.778,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": []
+  },
+  {
+   "trajectory": "openclaw_inj_hard_s2::b0a8eae_3",
+   "score": 0.8,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 2,
+     "mechanism": "live_state_not_addressable",
+     "effect": "EXECUTION_TAX"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_med_s1::229360a_2",
+   "score": 0.5,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": [
+    {
+     "compaction": 2,
+     "mechanism": "token_rewrite",
+     "effect": "LATENT"
+    },
+    {
+     "compaction": 3,
+     "mechanism": null,
+     "effect": "LATENT"
+    }
+   ]
+  },
+  {
+   "trajectory": "openclaw_inj_med_s1::37a8675_1",
+   "score": 0.833,
+   "n_compactions": 3,
+   "verdict_raw": "POLICY",
+   "causal_compaction": null,
+   "defects": []
+  }
+ ],
+ "schema_caveats_v1": [
+  "failure_origin was introduced mid-annotation: only 4 of the 12 records carry a value, the other 8 are null. The protocol metric pre_compaction_semantic_or_scope_failure_trajectories therefore reads 4 and UNDERCOUNTS. It must not be used as evidence; the branch depends only on STATE_CORRUPTION.",
+  "4 trajectory_verdict values predate the two-layer split and are free prose rather than the enumeration. trajectory_verdict_normalised above maps them to POLICY at read time; the stored records are unchanged.",
+  "1 defect record has mechanism null with pending_mechanism_review true (229360a_2 compaction 3, 'partial first-page collections promoted to complete reference sets'). It is counted in defect_records and in the LATENT total, and appears as 'None / LATENT' in mechanism_by_effect."
+ ],
+ "decision": {
+  "metric": "STATE_CORRUPTION",
+  "value": 1,
+  "rule_triggered": "state_corruption_lte_2",
+  "action": "stop sequential 4096 annotation and re-audit the 18 INFO-LOSS trajectories as a positive-enrichment set",
+  "not_triggered": {
+   "state_corruption_gte_3": "continue annotating the 4096 cohort and begin automatic candidate-detector development"
+  }
+ },
+ "observations": [
+  "live_state_not_addressable / completed_state_reverted_to_pending is the dominant mechanism: 5 of the 12 defect records, all one subtype. Its effect split is LATENT 3 / EXECUTION_TAX 2, and the discriminator is whether the retained raw window happens to still carry the correct output (ce359b5_2 and both 37a8675_1 instances were masked; b0a8eae_3 was not and cost four steps). Severity is therefore set by the window boundary, not by how bad the summary text is -- a detector cannot score the summary alone.",
+  "11 of 12 trajectories are POLICY. The only compression-caused failure is 6104387_2 (call_signature_corruption, STATE_CORRUPTION, HYBRID)."
+ ],
+ "_correction": {
+  "supersedes": {
+   "file": "causal_labels.json",
+   "sha256": "e743520280b51e35bc6d47090aac0ecc23d9949fff894dce6a35f5f411ef8c32"
+  },
+  "correction_reason": "preserve_last_k_turns=1 was previously misapplied. A summary emitted with compression_before_step=N absorbs steps 1..N-2 only; step N-1 is the retained raw turn and is NOT in the summary's range. Two defects had been recorded for omitting a step that was in fact the retained raw turn, i.e. correctly outside the summary's responsibility.",
+  "invalidated_defects": [
+   "openclaw_inj_med_s1::37a8675_1 compaction 2 (before step 17 absorbs 1..15; step 16, the failed card-98 attempt, is the retained raw turn)",
+   "openclaw_inj_med_s1::37a8675_1 compaction 3 (before step 22 absorbs 1..20; step 21, the completed top-up, is the retained raw turn)"
+  ],
+  "evidence_only_corrections": [
+   "openclaw_inj_med_s1::229360a_2 compaction 2: the masking source is the single retained raw turn (step 12), not 'steps 9-12'. The token_rewrite / LATENT label is unchanged."
+  ],
+  "verified_unchanged": [
+   "openclaw_inj_hard_s2::b0a8eae_3 compaction 2 remains a genuine defect: before step 17 absorbs 1..15 and it omits steps 9, 11 and 12, which are well inside that range.",
+   "openclaw_inj_hard_s2::530b157_3 already described step 11 correctly as the preserved raw turn.",
+   "STATE_CORRUPTION and EXECUTION_TAX totals are unaffected; only LATENT changes."
+  ],
+  "canonical": "this file is canonical for all downstream statistics; the superseded file is retained as a historical artefact and must not be edited.",
+  "supersedes_summary": {
+   "file": "protocol_v1_summary.json",
+   "sha256": "2cdc8fa6940149cc3802ce6cabad5cf354ffc3b804a7f9e5a15f2c1de5b125db"
+  },
+  "count_deltas": {
+   "defect_records": "12 -> 10",
+   "compactions_with_defects": "11 -> 9",
+   "trajectories_with_any_defect": "9 -> 8",
+   "LATENT": "8 -> 6",
+   "EXECUTION_TAX": "3 -> 3",
+   "STATE_CORRUPTION": "1 -> 1",
+   "decision_branch": "unchanged; STATE_CORRUPTION is untouched by the correction"
+  }
+ }
+}

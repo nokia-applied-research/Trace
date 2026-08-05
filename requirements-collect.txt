@@ -1,0 +1,26 @@
+# Extra requirements for COLLECTING NEW ROLLOUTS (trace_cc.collect.runner) only.
+#
+# You do not need any of this to reproduce the shipped results. Install it only
+# if you want to run new closed-loop rollouts against a live environment.
+#
+# Read docs/COLLECTION.md first: the shipped data was collected with a research
+# harness that is not redistributed here, so rollouts produced through a
+# different adapter form a NEW cohort rather than a re-derivation of the old one.
+
+-r requirements.txt
+
+# The environment. Apache-2.0. Also requires a one-time data download:
+#   appworld install && appworld download data
+appworld==0.1.3.post1
+
+# Reference adapter for any OpenAI-compatible chat endpoint (including local
+# servers such as vLLM or Ollama). Apache-2.0. Swap it out freely -- the runner
+# only needs the small AgentAdapter protocol in trace_cc/collect/runner.py.
+openai>=1.40
+
+# Prompt and summary-policy templating, if you render policies from templates
+# the way data/verifier_prompt_optimization_v1/ does. BSD-3-Clause.
+jinja2>=3.1
+
+# Token budgeting when assembling contexts. MIT.
+tiktoken>=0.7

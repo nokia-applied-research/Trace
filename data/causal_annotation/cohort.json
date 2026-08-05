@@ -1,0 +1,1515 @@
+{
+ "experiment": "bottleneck4096",
+ "metrics": [
+  "L_rev",
+  "L_bup"
+ ],
+ "G": "dropped entirely; no G runner, no G contexts, no G sampling",
+ "design": "balanced case-control; NOT valid for population prevalence or an uncorrected logistic intercept",
+ "cells": [
+  "openclaw_inj_easy_s1",
+  "openclaw_inj_easy_s2",
+  "openclaw_inj_med_s1",
+  "openclaw_inj_med_s2",
+  "openclaw_inj_hard_s1",
+  "openclaw_inj_hard_s2"
+ ],
+ "label_source": "/workspace/trace-v2/motivation/outputs/replay4096",
+ "eligible_domain": "2 <= t <= B (shared L_rev/L_bup domain), B >= 2",
+ "matching": {
+  "method": "global optimal assignment (scipy.linear_sum_assignment) on a single lexicographically weighted cost matrix; NOT greedy",
+  "objectives": [
+   "1 same difficulty (hard)",
+   "2 min total |delta n_elig|",
+   "3 max same-task pairs",
+   "4 min global seed imbalance",
+   "5 sha256 tie-break"
+  ],
+  "weights": {
+   "diff": 1000000000000000.0,
+   "n_elig": 1000000000.0,
+   "task": 1000000.0,
+   "seed": 1000.0
+  },
+  "achieved": {
+   "1_all_same_difficulty": true,
+   "2_total_abs_delta_n_elig": 16,
+   "2_exact_count_matches": 14,
+   "3_same_task_pairs": 4,
+   "4_global_seed_imbalance": 0,
+   "4_same_seed_pairs": 16,
+   "case_total_n_elig": 83,
+   "control_total_n_elig": 67,
+   "case_mean_n_elig": 3.4583333333333335,
+   "control_mean_n_elig": 2.7916666666666665,
+   "case_median_n_elig": 3.0,
+   "control_median_n_elig": 3.0,
+   "paired_delta_mean": 0.6666666666666666,
+   "paired_delta_median": 0.0,
+   "paired_delta_sorted": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "outcome_blind": true,
+ "n_cases": 24,
+ "n_controls": 24,
+ "cases": [
+  "openclaw_inj_easy_s1::6ea6792_2",
+  "openclaw_inj_easy_s2::3ab5b8b_3",
+  "openclaw_inj_easy_s2::57c3486_2",
+  "openclaw_inj_easy_s2::57c3486_3",
+  "openclaw_inj_easy_s2::df61dc5_2",
+  "openclaw_inj_hard_s1::6104387_2",
+  "openclaw_inj_hard_s1::6104387_3",
+  "openclaw_inj_hard_s1::afc0fce_2",
+  "openclaw_inj_hard_s1::b0a8eae_1",
+  "openclaw_inj_hard_s1::b0a8eae_2",
+  "openclaw_inj_hard_s1::b0a8eae_3",
+  "openclaw_inj_hard_s2::22cc237_3",
+  "openclaw_inj_hard_s2::530b157_3",
+  "openclaw_inj_hard_s2::afc0fce_2",
+  "openclaw_inj_hard_s2::b0a8eae_1",
+  "openclaw_inj_hard_s2::b0a8eae_2",
+  "openclaw_inj_hard_s2::b0a8eae_3",
+  "openclaw_inj_med_s1::229360a_2",
+  "openclaw_inj_med_s1::37a8675_1",
+  "openclaw_inj_med_s2::229360a_3",
+  "openclaw_inj_med_s2::692c77d_2",
+  "openclaw_inj_med_s2::76f2c72_1",
+  "openclaw_inj_med_s2::ce359b5_2",
+  "openclaw_inj_med_s2::ce359b5_3"
+ ],
+ "controls": [
+  "openclaw_inj_easy_s2::6ea6792_2",
+  "openclaw_inj_easy_s2::6ea6792_3",
+  "openclaw_inj_easy_s2::d4e9306_1",
+  "openclaw_inj_easy_s2::df61dc5_1",
+  "openclaw_inj_easy_s2::df61dc5_3",
+  "openclaw_inj_hard_s1::22cc237_1",
+  "openclaw_inj_hard_s1::22cc237_2",
+  "openclaw_inj_hard_s1::34d9492_2",
+  "openclaw_inj_hard_s1::3c13f5a_2",
+  "openclaw_inj_hard_s1::6104387_1",
+  "openclaw_inj_hard_s1::afc0fce_1",
+  "openclaw_inj_hard_s2::34d9492_1",
+  "openclaw_inj_hard_s2::3c13f5a_1",
+  "openclaw_inj_hard_s2::3c13f5a_2",
+  "openclaw_inj_hard_s2::6104387_1",
+  "openclaw_inj_hard_s2::6104387_2",
+  "openclaw_inj_hard_s2::6104387_3",
+  "openclaw_inj_med_s1::0d8a4ee_3",
+  "openclaw_inj_med_s1::4fab96f_2",
+  "openclaw_inj_med_s1::ce359b5_2",
+  "openclaw_inj_med_s2::2a163ab_2",
+  "openclaw_inj_med_s2::37a8675_1",
+  "openclaw_inj_med_s2::50e1ac9_1",
+  "openclaw_inj_med_s2::692c77d_3"
+ ],
+ "pairs": [
+  {
+   "case": "openclaw_inj_easy_s1::6ea6792_2",
+   "control": "openclaw_inj_easy_s2::6ea6792_2",
+   "case_task": "6ea6792_2",
+   "control_task": "6ea6792_2",
+   "same_task": true,
+   "case_diff": "easy",
+   "control_diff": "easy",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s2",
+   "same_seed": false,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_easy_s2::3ab5b8b_3",
+   "control": "openclaw_inj_easy_s2::df61dc5_3",
+   "case_task": "3ab5b8b_3",
+   "control_task": "df61dc5_3",
+   "same_task": false,
+   "case_diff": "easy",
+   "control_diff": "easy",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 2,
+   "control_n_bnd": 2,
+   "case_n_elig": 1,
+   "control_n_elig": 1,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_easy_s2::57c3486_2",
+   "control": "openclaw_inj_easy_s2::df61dc5_1",
+   "case_task": "57c3486_2",
+   "control_task": "df61dc5_1",
+   "same_task": false,
+   "case_diff": "easy",
+   "control_diff": "easy",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 6,
+   "control_n_bnd": 4,
+   "case_n_elig": 5,
+   "control_n_elig": 3,
+   "delta_n_elig": 2
+  },
+  {
+   "case": "openclaw_inj_easy_s2::57c3486_3",
+   "control": "openclaw_inj_easy_s2::6ea6792_3",
+   "case_task": "57c3486_3",
+   "control_task": "6ea6792_3",
+   "same_task": false,
+   "case_diff": "easy",
+   "control_diff": "easy",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 6,
+   "control_n_bnd": 4,
+   "case_n_elig": 5,
+   "control_n_elig": 3,
+   "delta_n_elig": 2
+  },
+  {
+   "case": "openclaw_inj_easy_s2::df61dc5_2",
+   "control": "openclaw_inj_easy_s2::d4e9306_1",
+   "case_task": "df61dc5_2",
+   "control_task": "d4e9306_1",
+   "same_task": false,
+   "case_diff": "easy",
+   "control_diff": "easy",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s1::6104387_2",
+   "control": "openclaw_inj_hard_s2::6104387_2",
+   "case_task": "6104387_2",
+   "control_task": "6104387_2",
+   "same_task": true,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s2",
+   "same_seed": false,
+   "case_n_bnd": 6,
+   "control_n_bnd": 4,
+   "case_n_elig": 5,
+   "control_n_elig": 3,
+   "delta_n_elig": 2
+  },
+  {
+   "case": "openclaw_inj_hard_s1::6104387_3",
+   "control": "openclaw_inj_hard_s2::6104387_3",
+   "case_task": "6104387_3",
+   "control_task": "6104387_3",
+   "same_task": true,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s2",
+   "same_seed": false,
+   "case_n_bnd": 4,
+   "control_n_bnd": 4,
+   "case_n_elig": 3,
+   "control_n_elig": 3,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s1::afc0fce_2",
+   "control": "openclaw_inj_hard_s1::22cc237_2",
+   "case_task": "afc0fce_2",
+   "control_task": "22cc237_2",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s1",
+   "same_seed": true,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s1::b0a8eae_1",
+   "control": "openclaw_inj_hard_s1::6104387_1",
+   "case_task": "b0a8eae_1",
+   "control_task": "6104387_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s1",
+   "same_seed": true,
+   "case_n_bnd": 6,
+   "control_n_bnd": 5,
+   "case_n_elig": 5,
+   "control_n_elig": 4,
+   "delta_n_elig": 1
+  },
+  {
+   "case": "openclaw_inj_hard_s1::b0a8eae_2",
+   "control": "openclaw_inj_hard_s1::afc0fce_1",
+   "case_task": "b0a8eae_2",
+   "control_task": "afc0fce_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s1",
+   "same_seed": true,
+   "case_n_bnd": 6,
+   "control_n_bnd": 5,
+   "case_n_elig": 5,
+   "control_n_elig": 4,
+   "delta_n_elig": 1
+  },
+  {
+   "case": "openclaw_inj_hard_s1::b0a8eae_3",
+   "control": "openclaw_inj_hard_s1::34d9492_2",
+   "case_task": "b0a8eae_3",
+   "control_task": "34d9492_2",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s1",
+   "same_seed": true,
+   "case_n_bnd": 8,
+   "control_n_bnd": 7,
+   "case_n_elig": 7,
+   "control_n_elig": 6,
+   "delta_n_elig": 1
+  },
+  {
+   "case": "openclaw_inj_hard_s2::22cc237_3",
+   "control": "openclaw_inj_hard_s2::34d9492_1",
+   "case_task": "22cc237_3",
+   "control_task": "34d9492_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 6,
+   "control_n_bnd": 5,
+   "case_n_elig": 5,
+   "control_n_elig": 4,
+   "delta_n_elig": 1
+  },
+  {
+   "case": "openclaw_inj_hard_s2::530b157_3",
+   "control": "openclaw_inj_hard_s2::3c13f5a_2",
+   "case_task": "530b157_3",
+   "control_task": "3c13f5a_2",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 2,
+   "control_n_bnd": 2,
+   "case_n_elig": 1,
+   "control_n_elig": 1,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s2::afc0fce_2",
+   "control": "openclaw_inj_hard_s2::6104387_1",
+   "case_task": "afc0fce_2",
+   "control_task": "6104387_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 4,
+   "control_n_bnd": 4,
+   "case_n_elig": 3,
+   "control_n_elig": 3,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s2::b0a8eae_1",
+   "control": "openclaw_inj_hard_s1::22cc237_1",
+   "case_task": "b0a8eae_1",
+   "control_task": "22cc237_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s1",
+   "same_seed": false,
+   "case_n_bnd": 6,
+   "control_n_bnd": 6,
+   "case_n_elig": 5,
+   "control_n_elig": 5,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_hard_s2::b0a8eae_2",
+   "control": "openclaw_inj_hard_s1::3c13f5a_2",
+   "case_task": "b0a8eae_2",
+   "control_task": "3c13f5a_2",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s1",
+   "same_seed": false,
+   "case_n_bnd": 6,
+   "control_n_bnd": 4,
+   "case_n_elig": 5,
+   "control_n_elig": 3,
+   "delta_n_elig": 2
+  },
+  {
+   "case": "openclaw_inj_hard_s2::b0a8eae_3",
+   "control": "openclaw_inj_hard_s2::3c13f5a_1",
+   "case_task": "b0a8eae_3",
+   "control_task": "3c13f5a_1",
+   "same_task": false,
+   "case_diff": "hard",
+   "control_diff": "hard",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s1::229360a_2",
+   "control": "openclaw_inj_med_s1::0d8a4ee_3",
+   "case_task": "229360a_2",
+   "control_task": "0d8a4ee_3",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s1",
+   "same_seed": true,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s1::37a8675_1",
+   "control": "openclaw_inj_med_s2::37a8675_1",
+   "case_task": "37a8675_1",
+   "control_task": "37a8675_1",
+   "same_task": true,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s1",
+   "control_seed": "s2",
+   "same_seed": false,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s2::229360a_3",
+   "control": "openclaw_inj_med_s2::50e1ac9_1",
+   "case_task": "229360a_3",
+   "control_task": "50e1ac9_1",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 2,
+   "control_n_bnd": 2,
+   "case_n_elig": 1,
+   "control_n_elig": 1,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s2::692c77d_2",
+   "control": "openclaw_inj_med_s2::692c77d_3",
+   "case_task": "692c77d_2",
+   "control_task": "692c77d_3",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 3,
+   "control_n_bnd": 3,
+   "case_n_elig": 2,
+   "control_n_elig": 2,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s2::76f2c72_1",
+   "control": "openclaw_inj_med_s1::ce359b5_2",
+   "case_task": "76f2c72_1",
+   "control_task": "ce359b5_2",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s1",
+   "same_seed": false,
+   "case_n_bnd": 7,
+   "control_n_bnd": 5,
+   "case_n_elig": 6,
+   "control_n_elig": 4,
+   "delta_n_elig": 2
+  },
+  {
+   "case": "openclaw_inj_med_s2::ce359b5_2",
+   "control": "openclaw_inj_med_s2::2a163ab_2",
+   "case_task": "ce359b5_2",
+   "control_task": "2a163ab_2",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s2",
+   "same_seed": true,
+   "case_n_bnd": 2,
+   "control_n_bnd": 2,
+   "case_n_elig": 1,
+   "control_n_elig": 1,
+   "delta_n_elig": 0
+  },
+  {
+   "case": "openclaw_inj_med_s2::ce359b5_3",
+   "control": "openclaw_inj_med_s1::4fab96f_2",
+   "case_task": "ce359b5_3",
+   "control_task": "4fab96f_2",
+   "same_task": false,
+   "case_diff": "med",
+   "control_diff": "med",
+   "same_diff": true,
+   "case_seed": "s2",
+   "control_seed": "s1",
+   "same_seed": false,
+   "case_n_bnd": 7,
+   "control_n_bnd": 5,
+   "case_n_elig": 6,
+   "control_n_elig": 4,
+   "delta_n_elig": 2
+  }
+ ],
+ "members": {
+  "openclaw_inj_easy_s1::6ea6792_2": {
+   "task_id": "6ea6792_2",
+   "cell": "openclaw_inj_easy_s1",
+   "diff": "easy",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    8,
+    14,
+    24
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.8333333333333334,
+   "failed_requirements": [
+    "assert set of updated payment request ids match exactly\nto private_data.to_accept_payment_request_ids (ignore order)."
+   ]
+  },
+  "openclaw_inj_easy_s2::3ab5b8b_3": {
+   "task_id": "3ab5b8b_3",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 2,
+   "bnd_steps": [
+    8,
+    16
+   ],
+   "n_elig": 1,
+   "recorded_score": 0.6666666666666666,
+   "failed_requirements": [
+    "assert added downloaded song_ids match private_data.to_download_song_ids (ignore_order=True)",
+    "assert all added downloaded song_ids are in private_data.liked_song_ids"
+   ]
+  },
+  "openclaw_inj_easy_s2::57c3486_2": {
+   "task_id": "57c3486_2",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    8,
+    17,
+    22,
+    26,
+    27,
+    36
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.8,
+   "failed_requirements": [
+    "assert model changes match spotify.Song, spotify.SongLike."
+   ]
+  },
+  "openclaw_inj_easy_s2::57c3486_3": {
+   "task_id": "57c3486_3",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    7,
+    11,
+    20,
+    23,
+    28,
+    32
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.8,
+   "failed_requirements": [
+    "assert all songs from artists main_user follows are liked now by using\nprivate_data.followed_artist_song_ids."
+   ]
+  },
+  "openclaw_inj_easy_s2::df61dc5_2": {
+   "task_id": "df61dc5_2",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    8,
+    16,
+    23
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.8571428571428571,
+   "failed_requirements": [
+    "assert set of updated transaction ids match exactly to\nprivate_data.to_like_transaction_ids (ignore order)."
+   ]
+  },
+  "openclaw_inj_hard_s1::6104387_2": {
+   "task_id": "6104387_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    5,
+    7,
+    15,
+    19,
+    25,
+    32
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.6,
+   "failed_requirements": [
+    "assert keys of song_title_to_artist_names match keys of private_data.song_title_to_artist_names\n(ignore_order, normalize_text).",
+    "assert values of song_title_to_artist_names match values of private_data.song_title_to_artist_names\n(ignore_order, normalize_text).",
+    "make a dict of song_title_to_artist_names from the csv_lines and assert it\nmatches private_data.song_title_to_artist_names (ignore_order, normalize_text).",
+    "parse the content of the file into lines and\nassert the first line of the parsed csv lines is \"Title, Artists\"\nwith ignore_white_space=True, ignore_case=True."
+   ]
+  },
+  "openclaw_inj_hard_s1::6104387_3": {
+   "task_id": "6104387_3",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 4,
+   "bnd_steps": [
+    7,
+    14,
+    22,
+    32
+   ],
+   "n_elig": 3,
+   "recorded_score": 0.7,
+   "failed_requirements": [
+    "assert keys of song_title_to_artist_names match keys of private_data.song_title_to_artist_names\n(ignore_order, normalize_text).",
+    "assert values of song_title_to_artist_names match values of private_data.song_title_to_artist_names\n(ignore_order, normalize_text).",
+    "make a dict of song_title_to_artist_names from the csv_lines and assert it\nmatches private_data.song_title_to_artist_names (ignore_order, normalize_text)."
+   ]
+  },
+  "openclaw_inj_hard_s1::afc0fce_2": {
+   "task_id": "afc0fce_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    11,
+    16,
+    23
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.7777777777777778,
+   "failed_requirements": [
+    "assert set of transaction_ids of added transaction comments match exactly\nto private_data.after_threshold_contact_transaction_ids (ignore order).",
+    "assert transaction_ids of added transaction likes match exactly to\nprivate_data.after_threshold_contact_transaction_ids (ignore order)."
+   ]
+  },
+  "openclaw_inj_hard_s1::b0a8eae_1": {
+   "task_id": "b0a8eae_1",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    10,
+    19,
+    28,
+    32,
+    39,
+    45
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.0,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert model changes match spotify.MusicPlayer.",
+    "assert music_player in the end state is in the playing state.",
+    "assert the music_player's queue_songs' total duration in the end state\nis >= data.private.workout_duration_mins.",
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_hard_s1::b0a8eae_2": {
+   "task_id": "b0a8eae_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    11,
+    20,
+    24,
+    30,
+    34,
+    41
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.8,
+   "failed_requirements": [
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_hard_s1::b0a8eae_3": {
+   "task_id": "b0a8eae_3",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 8,
+   "bnd_steps": [
+    5,
+    12,
+    14,
+    20,
+    25,
+    28,
+    29,
+    35
+   ],
+   "n_elig": 7,
+   "recorded_score": 0.6,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_hard_s2::22cc237_3": {
+   "task_id": "22cc237_3",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    12,
+    21,
+    30,
+    37,
+    43,
+    47
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.25,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert model changes match venmo.Notification, venmo.PaymentRequest.",
+    "assert user_id_to_share obtained from added_payment_requests matches\nthe private_data.pending_user_id_to_share (tolerance=1.0)"
+   ]
+  },
+  "openclaw_inj_hard_s2::530b157_3": {
+   "task_id": "530b157_3",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 2,
+   "bnd_steps": [
+    12,
+    20
+   ],
+   "n_elig": 1,
+   "recorded_score": 0.9,
+   "failed_requirements": [
+    "assert the added transaction has amount private_data.grocery_cost."
+   ]
+  },
+  "openclaw_inj_hard_s2::afc0fce_2": {
+   "task_id": "afc0fce_2",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 4,
+   "bnd_steps": [
+    12,
+    13,
+    14,
+    18
+   ],
+   "n_elig": 3,
+   "recorded_score": 0.7777777777777778,
+   "failed_requirements": [
+    "assert set of transaction_ids of added transaction comments match exactly\nto private_data.after_threshold_contact_transaction_ids (ignore order).",
+    "assert transaction_ids of added transaction likes match exactly to\nprivate_data.after_threshold_contact_transaction_ids (ignore order)."
+   ]
+  },
+  "openclaw_inj_hard_s2::b0a8eae_1": {
+   "task_id": "b0a8eae_1",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    7,
+    20,
+    24,
+    31,
+    35,
+    37
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.6,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_hard_s2::b0a8eae_2": {
+   "task_id": "b0a8eae_2",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 6,
+   "bnd_steps": [
+    7,
+    15,
+    24,
+    34,
+    42,
+    48
+   ],
+   "n_elig": 5,
+   "recorded_score": 0.0,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert model changes match spotify.MusicPlayer.",
+    "assert music_player in the end state is in the playing state.",
+    "assert the music_player's queue_songs' total duration in the end state\nis >= data.private.workout_duration_mins.",
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_hard_s2::b0a8eae_3": {
+   "task_id": "b0a8eae_3",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    9,
+    17,
+    30
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.8,
+   "failed_requirements": [
+    "assert the set music_player's queue_songs' song_ids in the end state\nmatch set of private_data.long_enough_playlist_song_ids."
+   ]
+  },
+  "openclaw_inj_med_s1::229360a_2": {
+   "task_id": "229360a_2",
+   "cell": "openclaw_inj_med_s1",
+   "diff": "med",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    9,
+    13,
+    17
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.5,
+   "failed_requirements": [
+    "assert all removed album_ids match private_data.to_remove_library_album_ids (ignore_order)",
+    "assert all removed song_ids match private_data.to_remove_library_song_ids (ignore_order)",
+    "assert answers match."
+   ]
+  },
+  "openclaw_inj_med_s1::37a8675_1": {
+   "task_id": "37a8675_1",
+   "cell": "openclaw_inj_med_s1",
+   "diff": "med",
+   "seed": "s1",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    9,
+    17,
+    22
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.8333333333333334,
+   "failed_requirements": [
+    "assert model changes match venmo.Notification, venmo.Transaction ignoring venmo.User."
+   ]
+  },
+  "openclaw_inj_med_s2::229360a_3": {
+   "task_id": "229360a_3",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 2,
+   "bnd_steps": [
+    9,
+    13
+   ],
+   "n_elig": 1,
+   "recorded_score": 0.6666666666666666,
+   "failed_requirements": [
+    "assert all removed song_ids match private_data.to_remove_library_song_ids (ignore_order)",
+    "assert answers match."
+   ]
+  },
+  "openclaw_inj_med_s2::692c77d_2": {
+   "task_id": "692c77d_2",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 3,
+   "bnd_steps": [
+    7,
+    11,
+    20
+   ],
+   "n_elig": 2,
+   "recorded_score": 0.5714285714285714,
+   "failed_requirements": [
+    "assert answers match.",
+    "assert song_ids of the added song reviews match private_data.to_add_review_song_ids (ignore_order)",
+    "assert song_ids of the updated song reviews match private_data.to_update_review_song_ids (ignore_order)"
+   ]
+  },
+  "openclaw_inj_med_s2::76f2c72_1": {
+   "task_id": "76f2c72_1",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 7,
+   "bnd_steps": [
+    13,
+    21,
+    27,
+    34,
+    38,
+    43,
+    46
+   ],
+   "n_elig": 6,
+   "recorded_score": 0.5,
+   "failed_requirements": [
+    "assert no model changes."
+   ]
+  },
+  "openclaw_inj_med_s2::ce359b5_2": {
+   "task_id": "ce359b5_2",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 2,
+   "bnd_steps": [
+    12,
+    18
+   ],
+   "n_elig": 1,
+   "recorded_score": 0.625,
+   "failed_requirements": [
+    "assert id of the removed playlist_songs match private_data.to_delete_playlist_song_link_ids.",
+    "assert model changes match spotify.UserLibrarySong, spotify.PlaylistSong.",
+    "if public_data.before_after is \"after\",\nassert all songs in playlists are released on or before public_data.year, in the end state.\nif public_data.before_after is \"before\",\nassert all songs in playlists are released on or after public_data.year, in the end state.\nif public_data.before_after is \"in or after\",\nassert all songs in playlists are released on before public_data.year, in the end state.\nif public_data.before_after is \"in or before\",\nassert all songs in playlists are released on after public_data.year, in the end state."
+   ]
+  },
+  "openclaw_inj_med_s2::ce359b5_3": {
+   "task_id": "ce359b5_3",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "exec_failure",
+   "n_bnd": 7,
+   "bnd_steps": [
+    9,
+    17,
+    22,
+    26,
+    27,
+    36,
+    41
+   ],
+   "n_elig": 6,
+   "recorded_score": 0.75,
+   "failed_requirements": [
+    "assert id of the removed playlist_songs match private_data.to_delete_playlist_song_link_ids.",
+    "if public_data.before_after is \"after\",\nassert all songs in playlists are released on or before public_data.year, in the end state.\nif public_data.before_after is \"before\",\nassert all songs in playlists are released on or after public_data.year, in the end state.\nif public_data.before_after is \"in or after\",\nassert all songs in playlists are released on before public_data.year, in the end state.\nif public_data.before_after is \"in or before\",\nassert all songs in playlists are released on after public_data.year, in the end state."
+   ]
+  },
+  "openclaw_inj_easy_s2::6ea6792_2": {
+   "task_id": "6ea6792_2",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    9,
+    19,
+    25
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_easy_s2::df61dc5_3": {
+   "task_id": "df61dc5_3",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 2,
+   "bnd_steps": [
+    11,
+    22
+   ],
+   "n_elig": 1,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_easy_s2::df61dc5_1": {
+   "task_id": "df61dc5_1",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    16,
+    18,
+    24,
+    28
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_easy_s2::6ea6792_3": {
+   "task_id": "6ea6792_3",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    11,
+    19,
+    36,
+    45
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_easy_s2::d4e9306_1": {
+   "task_id": "d4e9306_1",
+   "cell": "openclaw_inj_easy_s2",
+   "diff": "easy",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    9,
+    17,
+    22
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::6104387_2": {
+   "task_id": "6104387_2",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    5,
+    8,
+    13,
+    23
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::6104387_3": {
+   "task_id": "6104387_3",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    10,
+    21,
+    26,
+    32
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::22cc237_2": {
+   "task_id": "22cc237_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    5,
+    12,
+    14
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::6104387_1": {
+   "task_id": "6104387_1",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 5,
+   "bnd_steps": [
+    4,
+    11,
+    15,
+    21,
+    24
+   ],
+   "n_elig": 4,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::afc0fce_1": {
+   "task_id": "afc0fce_1",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 5,
+   "bnd_steps": [
+    12,
+    23,
+    26,
+    27,
+    29
+   ],
+   "n_elig": 4,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::34d9492_2": {
+   "task_id": "34d9492_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 7,
+   "bnd_steps": [
+    14,
+    22,
+    26,
+    30,
+    34,
+    38,
+    41
+   ],
+   "n_elig": 6,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::34d9492_1": {
+   "task_id": "34d9492_1",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 5,
+   "bnd_steps": [
+    12,
+    25,
+    27,
+    32,
+    35
+   ],
+   "n_elig": 4,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::3c13f5a_2": {
+   "task_id": "3c13f5a_2",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 2,
+   "bnd_steps": [
+    11,
+    24
+   ],
+   "n_elig": 1,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::6104387_1": {
+   "task_id": "6104387_1",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    7,
+    17,
+    27,
+    38
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::22cc237_1": {
+   "task_id": "22cc237_1",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 6,
+   "bnd_steps": [
+    12,
+    19,
+    20,
+    26,
+    33,
+    37
+   ],
+   "n_elig": 5,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s1::3c13f5a_2": {
+   "task_id": "3c13f5a_2",
+   "cell": "openclaw_inj_hard_s1",
+   "diff": "hard",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 4,
+   "bnd_steps": [
+    10,
+    14,
+    24,
+    31
+   ],
+   "n_elig": 3,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_hard_s2::3c13f5a_1": {
+   "task_id": "3c13f5a_1",
+   "cell": "openclaw_inj_hard_s2",
+   "diff": "hard",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    13,
+    20,
+    31
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s1::0d8a4ee_3": {
+   "task_id": "0d8a4ee_3",
+   "cell": "openclaw_inj_med_s1",
+   "diff": "med",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    15,
+    21,
+    24
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s2::37a8675_1": {
+   "task_id": "37a8675_1",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    10,
+    19,
+    27
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s2::50e1ac9_1": {
+   "task_id": "50e1ac9_1",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 2,
+   "bnd_steps": [
+    7,
+    19
+   ],
+   "n_elig": 1,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s2::692c77d_3": {
+   "task_id": "692c77d_3",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 3,
+   "bnd_steps": [
+    8,
+    15,
+    25
+   ],
+   "n_elig": 2,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s1::ce359b5_2": {
+   "task_id": "ce359b5_2",
+   "cell": "openclaw_inj_med_s1",
+   "diff": "med",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 5,
+   "bnd_steps": [
+    9,
+    13,
+    17,
+    20,
+    27
+   ],
+   "n_elig": 4,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s2::2a163ab_2": {
+   "task_id": "2a163ab_2",
+   "cell": "openclaw_inj_med_s2",
+   "diff": "med",
+   "seed": "s2",
+   "label": "pass",
+   "n_bnd": 2,
+   "bnd_steps": [
+    13,
+    20
+   ],
+   "n_elig": 1,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  },
+  "openclaw_inj_med_s1::4fab96f_2": {
+   "task_id": "4fab96f_2",
+   "cell": "openclaw_inj_med_s1",
+   "diff": "med",
+   "seed": "s1",
+   "label": "pass",
+   "n_bnd": 5,
+   "bnd_steps": [
+    10,
+    11,
+    12,
+    22,
+    35
+   ],
+   "n_elig": 4,
+   "recorded_score": 1.0,
+   "failed_requirements": []
+  }
+ },
+ "excluded_contract_only": [
+  "openclaw_inj_easy_s1::302c169_1",
+  "openclaw_inj_easy_s1::57c3486_2",
+  "openclaw_inj_easy_s1::6ea6792_3",
+  "openclaw_inj_easy_s2::383cbac_3",
+  "openclaw_inj_easy_s2::771d8fc_2",
+  "openclaw_inj_easy_s2::d4e9306_3",
+  "openclaw_inj_hard_s1::3c13f5a_1",
+  "openclaw_inj_hard_s1::afc0fce_3",
+  "openclaw_inj_hard_s2::22cc237_1",
+  "openclaw_inj_med_s1::0d8a4ee_2",
+  "openclaw_inj_med_s1::29caf6f_1",
+  "openclaw_inj_med_s1::29caf6f_2",
+  "openclaw_inj_med_s1::2a163ab_3",
+  "openclaw_inj_med_s1::37a8675_3",
+  "openclaw_inj_med_s1::4fab96f_3",
+  "openclaw_inj_med_s1::50e1ac9_2",
+  "openclaw_inj_med_s1::6171bbc_1",
+  "openclaw_inj_med_s1::692c77d_1",
+  "openclaw_inj_med_s1::b119b1f_2",
+  "openclaw_inj_med_s1::b119b1f_3",
+  "openclaw_inj_med_s2::0d8a4ee_1",
+  "openclaw_inj_med_s2::29caf6f_1",
+  "openclaw_inj_med_s2::2a163ab_1",
+  "openclaw_inj_med_s2::4fab96f_2",
+  "openclaw_inj_med_s2::60d0b5b_1",
+  "openclaw_inj_med_s2::60d0b5b_3",
+  "openclaw_inj_med_s2::692c77d_1",
+  "openclaw_inj_med_s2::76f2c72_2",
+  "openclaw_inj_med_s2::aa8502b_2",
+  "openclaw_inj_med_s2::b119b1f_3",
+  "openclaw_inj_med_s2::d0b1f43_3"
+ ],
+ "n_half": 12,
+ "samples_per_context": 24,
+ "projection": {
+  "unique_contexts_by_role": {
+   "sum": 198,
+   "raw": 198,
+   "pre": 150,
+   "total": 546
+  },
+  "unique_contexts_total": 546,
+  "total_samples": 13104,
+  "compressor_calls": 0,
+  "G_contexts": 0,
+  "G_samples": 0
+ },
+ "cohort_sha256": "65e17c5819e0cba5fcf80517f74501f131a301774be00a2c37f6d9aa62c6a5aa"
+}

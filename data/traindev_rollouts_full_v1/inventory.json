@@ -1,0 +1,2994 @@
+{
+ "n_tasks": 147,
+ "n_trajectories": 294,
+ "n_compaction_boundaries": 590,
+ "n_first_compaction_boundaries": 275,
+ "n_later_compaction_boundaries": 315,
+ "n_trajectories_without_compaction": 19,
+ "by_split": {
+  "train": 180,
+  "dev": 114
+ },
+ "by_difficulty": {
+  "easy": 132,
+  "med": 120,
+  "hard": 42
+ },
+ "by_seed": {
+  "s1": 147,
+  "s2": 147
+ },
+ "by_outcome": {
+  "pass": 233,
+  "contract_only": 31,
+  "exec_failure": 30
+ },
+ "boundaries_by_split": {
+  "train": 369,
+  "dev": 221
+ },
+ "boundaries_by_difficulty": {
+  "easy": 206,
+  "med": 231,
+  "hard": 153
+ },
+ "boundaries_by_outcome": {
+  "pass": 417,
+  "contract_only": 60,
+  "exec_failure": 113
+ },
+ "n_compactions_distribution": {
+  "0": 19,
+  "1": 112,
+  "2": 89,
+  "3": 37,
+  "4": 18,
+  "5": 5,
+  "6": 9,
+  "7": 3,
+  "8": 1,
+  "9": 1
+ },
+ "trajectories": [
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "07b42fd_1",
+   "trajectory_id": "openclaw_inj_easy_s1::07b42fd_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "07b42fd_2",
+   "trajectory_id": "openclaw_inj_easy_s1::07b42fd_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "07b42fd_3",
+   "trajectory_id": "openclaw_inj_easy_s1::07b42fd_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "23cf851_1",
+   "trajectory_id": "openclaw_inj_easy_s1::23cf851_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "23cf851_2",
+   "trajectory_id": "openclaw_inj_easy_s1::23cf851_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "23cf851_3",
+   "trajectory_id": "openclaw_inj_easy_s1::23cf851_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "27e1026_1",
+   "trajectory_id": "openclaw_inj_easy_s1::27e1026_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "27e1026_2",
+   "trajectory_id": "openclaw_inj_easy_s1::27e1026_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "27e1026_3",
+   "trajectory_id": "openclaw_inj_easy_s1::27e1026_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "287e338_1",
+   "trajectory_id": "openclaw_inj_easy_s1::287e338_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "287e338_2",
+   "trajectory_id": "openclaw_inj_easy_s1::287e338_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "287e338_3",
+   "trajectory_id": "openclaw_inj_easy_s1::287e338_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "302c169_1",
+   "trajectory_id": "openclaw_inj_easy_s1::302c169_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "302c169_2",
+   "trajectory_id": "openclaw_inj_easy_s1::302c169_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "302c169_3",
+   "trajectory_id": "openclaw_inj_easy_s1::302c169_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "383cbac_1",
+   "trajectory_id": "openclaw_inj_easy_s1::383cbac_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "383cbac_2",
+   "trajectory_id": "openclaw_inj_easy_s1::383cbac_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "383cbac_3",
+   "trajectory_id": "openclaw_inj_easy_s1::383cbac_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "396c5a2_1",
+   "trajectory_id": "openclaw_inj_easy_s1::396c5a2_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "396c5a2_2",
+   "trajectory_id": "openclaw_inj_easy_s1::396c5a2_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "396c5a2_3",
+   "trajectory_id": "openclaw_inj_easy_s1::396c5a2_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "3ab5b8b_1",
+   "trajectory_id": "openclaw_inj_easy_s1::3ab5b8b_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "3ab5b8b_2",
+   "trajectory_id": "openclaw_inj_easy_s1::3ab5b8b_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "3ab5b8b_3",
+   "trajectory_id": "openclaw_inj_easy_s1::3ab5b8b_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "4ec8de5_1",
+   "trajectory_id": "openclaw_inj_easy_s1::4ec8de5_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "4ec8de5_2",
+   "trajectory_id": "openclaw_inj_easy_s1::4ec8de5_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "4ec8de5_3",
+   "trajectory_id": "openclaw_inj_easy_s1::4ec8de5_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "57c3486_1",
+   "trajectory_id": "openclaw_inj_easy_s1::57c3486_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "57c3486_2",
+   "trajectory_id": "openclaw_inj_easy_s1::57c3486_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "57c3486_3",
+   "trajectory_id": "openclaw_inj_easy_s1::57c3486_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "68ee2c9_1",
+   "trajectory_id": "openclaw_inj_easy_s1::68ee2c9_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "68ee2c9_2",
+   "trajectory_id": "openclaw_inj_easy_s1::68ee2c9_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "68ee2c9_3",
+   "trajectory_id": "openclaw_inj_easy_s1::68ee2c9_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6bdbc26_1",
+   "trajectory_id": "openclaw_inj_easy_s1::6bdbc26_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6bdbc26_2",
+   "trajectory_id": "openclaw_inj_easy_s1::6bdbc26_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6bdbc26_3",
+   "trajectory_id": "openclaw_inj_easy_s1::6bdbc26_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6ea6792_1",
+   "trajectory_id": "openclaw_inj_easy_s1::6ea6792_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6ea6792_2",
+   "trajectory_id": "openclaw_inj_easy_s1::6ea6792_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "6ea6792_3",
+   "trajectory_id": "openclaw_inj_easy_s1::6ea6792_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "771d8fc_1",
+   "trajectory_id": "openclaw_inj_easy_s1::771d8fc_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "771d8fc_2",
+   "trajectory_id": "openclaw_inj_easy_s1::771d8fc_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "771d8fc_3",
+   "trajectory_id": "openclaw_inj_easy_s1::771d8fc_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "82e2fac_1",
+   "trajectory_id": "openclaw_inj_easy_s1::82e2fac_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "82e2fac_2",
+   "trajectory_id": "openclaw_inj_easy_s1::82e2fac_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "82e2fac_3",
+   "trajectory_id": "openclaw_inj_easy_s1::82e2fac_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "c901732_1",
+   "trajectory_id": "openclaw_inj_easy_s1::c901732_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "c901732_2",
+   "trajectory_id": "openclaw_inj_easy_s1::c901732_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "c901732_3",
+   "trajectory_id": "openclaw_inj_easy_s1::c901732_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "cf6abd2_1",
+   "trajectory_id": "openclaw_inj_easy_s1::cf6abd2_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "cf6abd2_2",
+   "trajectory_id": "openclaw_inj_easy_s1::cf6abd2_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "cf6abd2_3",
+   "trajectory_id": "openclaw_inj_easy_s1::cf6abd2_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "d4e9306_1",
+   "trajectory_id": "openclaw_inj_easy_s1::d4e9306_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "d4e9306_2",
+   "trajectory_id": "openclaw_inj_easy_s1::d4e9306_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "d4e9306_3",
+   "trajectory_id": "openclaw_inj_easy_s1::d4e9306_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "df61dc5_1",
+   "trajectory_id": "openclaw_inj_easy_s1::df61dc5_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "df61dc5_2",
+   "trajectory_id": "openclaw_inj_easy_s1::df61dc5_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "df61dc5_3",
+   "trajectory_id": "openclaw_inj_easy_s1::df61dc5_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e3d6c94_1",
+   "trajectory_id": "openclaw_inj_easy_s1::e3d6c94_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e3d6c94_2",
+   "trajectory_id": "openclaw_inj_easy_s1::e3d6c94_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e3d6c94_3",
+   "trajectory_id": "openclaw_inj_easy_s1::e3d6c94_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e7a10f8_1",
+   "trajectory_id": "openclaw_inj_easy_s1::e7a10f8_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e7a10f8_2",
+   "trajectory_id": "openclaw_inj_easy_s1::e7a10f8_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e7a10f8_3",
+   "trajectory_id": "openclaw_inj_easy_s1::e7a10f8_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e85d92a_1",
+   "trajectory_id": "openclaw_inj_easy_s1::e85d92a_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e85d92a_2",
+   "trajectory_id": "openclaw_inj_easy_s1::e85d92a_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s1",
+   "task_id": "e85d92a_3",
+   "trajectory_id": "openclaw_inj_easy_s1::e85d92a_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "07b42fd_1",
+   "trajectory_id": "openclaw_inj_easy_s2::07b42fd_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "07b42fd_2",
+   "trajectory_id": "openclaw_inj_easy_s2::07b42fd_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "07b42fd_3",
+   "trajectory_id": "openclaw_inj_easy_s2::07b42fd_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "23cf851_1",
+   "trajectory_id": "openclaw_inj_easy_s2::23cf851_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "23cf851_2",
+   "trajectory_id": "openclaw_inj_easy_s2::23cf851_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "23cf851_3",
+   "trajectory_id": "openclaw_inj_easy_s2::23cf851_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "27e1026_1",
+   "trajectory_id": "openclaw_inj_easy_s2::27e1026_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "27e1026_2",
+   "trajectory_id": "openclaw_inj_easy_s2::27e1026_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "27e1026_3",
+   "trajectory_id": "openclaw_inj_easy_s2::27e1026_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "287e338_1",
+   "trajectory_id": "openclaw_inj_easy_s2::287e338_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "287e338_2",
+   "trajectory_id": "openclaw_inj_easy_s2::287e338_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "287e338_3",
+   "trajectory_id": "openclaw_inj_easy_s2::287e338_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "302c169_1",
+   "trajectory_id": "openclaw_inj_easy_s2::302c169_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "302c169_2",
+   "trajectory_id": "openclaw_inj_easy_s2::302c169_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "302c169_3",
+   "trajectory_id": "openclaw_inj_easy_s2::302c169_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "383cbac_1",
+   "trajectory_id": "openclaw_inj_easy_s2::383cbac_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "383cbac_2",
+   "trajectory_id": "openclaw_inj_easy_s2::383cbac_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "383cbac_3",
+   "trajectory_id": "openclaw_inj_easy_s2::383cbac_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "396c5a2_1",
+   "trajectory_id": "openclaw_inj_easy_s2::396c5a2_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "396c5a2_2",
+   "trajectory_id": "openclaw_inj_easy_s2::396c5a2_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "396c5a2_3",
+   "trajectory_id": "openclaw_inj_easy_s2::396c5a2_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "3ab5b8b_1",
+   "trajectory_id": "openclaw_inj_easy_s2::3ab5b8b_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "3ab5b8b_2",
+   "trajectory_id": "openclaw_inj_easy_s2::3ab5b8b_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "3ab5b8b_3",
+   "trajectory_id": "openclaw_inj_easy_s2::3ab5b8b_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "4ec8de5_1",
+   "trajectory_id": "openclaw_inj_easy_s2::4ec8de5_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "4ec8de5_2",
+   "trajectory_id": "openclaw_inj_easy_s2::4ec8de5_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "4ec8de5_3",
+   "trajectory_id": "openclaw_inj_easy_s2::4ec8de5_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "57c3486_1",
+   "trajectory_id": "openclaw_inj_easy_s2::57c3486_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "57c3486_2",
+   "trajectory_id": "openclaw_inj_easy_s2::57c3486_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "57c3486_3",
+   "trajectory_id": "openclaw_inj_easy_s2::57c3486_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "68ee2c9_1",
+   "trajectory_id": "openclaw_inj_easy_s2::68ee2c9_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "68ee2c9_2",
+   "trajectory_id": "openclaw_inj_easy_s2::68ee2c9_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "68ee2c9_3",
+   "trajectory_id": "openclaw_inj_easy_s2::68ee2c9_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 9
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6bdbc26_1",
+   "trajectory_id": "openclaw_inj_easy_s2::6bdbc26_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6bdbc26_2",
+   "trajectory_id": "openclaw_inj_easy_s2::6bdbc26_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6bdbc26_3",
+   "trajectory_id": "openclaw_inj_easy_s2::6bdbc26_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6ea6792_1",
+   "trajectory_id": "openclaw_inj_easy_s2::6ea6792_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6ea6792_2",
+   "trajectory_id": "openclaw_inj_easy_s2::6ea6792_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "6ea6792_3",
+   "trajectory_id": "openclaw_inj_easy_s2::6ea6792_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "771d8fc_1",
+   "trajectory_id": "openclaw_inj_easy_s2::771d8fc_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "771d8fc_2",
+   "trajectory_id": "openclaw_inj_easy_s2::771d8fc_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "771d8fc_3",
+   "trajectory_id": "openclaw_inj_easy_s2::771d8fc_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "82e2fac_1",
+   "trajectory_id": "openclaw_inj_easy_s2::82e2fac_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "82e2fac_2",
+   "trajectory_id": "openclaw_inj_easy_s2::82e2fac_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "82e2fac_3",
+   "trajectory_id": "openclaw_inj_easy_s2::82e2fac_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "c901732_1",
+   "trajectory_id": "openclaw_inj_easy_s2::c901732_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "c901732_2",
+   "trajectory_id": "openclaw_inj_easy_s2::c901732_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "c901732_3",
+   "trajectory_id": "openclaw_inj_easy_s2::c901732_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "cf6abd2_1",
+   "trajectory_id": "openclaw_inj_easy_s2::cf6abd2_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "cf6abd2_2",
+   "trajectory_id": "openclaw_inj_easy_s2::cf6abd2_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "cf6abd2_3",
+   "trajectory_id": "openclaw_inj_easy_s2::cf6abd2_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "d4e9306_1",
+   "trajectory_id": "openclaw_inj_easy_s2::d4e9306_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "d4e9306_2",
+   "trajectory_id": "openclaw_inj_easy_s2::d4e9306_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "d4e9306_3",
+   "trajectory_id": "openclaw_inj_easy_s2::d4e9306_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "df61dc5_1",
+   "trajectory_id": "openclaw_inj_easy_s2::df61dc5_1",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "df61dc5_2",
+   "trajectory_id": "openclaw_inj_easy_s2::df61dc5_2",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "df61dc5_3",
+   "trajectory_id": "openclaw_inj_easy_s2::df61dc5_3",
+   "split": "dev",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e3d6c94_1",
+   "trajectory_id": "openclaw_inj_easy_s2::e3d6c94_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e3d6c94_2",
+   "trajectory_id": "openclaw_inj_easy_s2::e3d6c94_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e3d6c94_3",
+   "trajectory_id": "openclaw_inj_easy_s2::e3d6c94_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e7a10f8_1",
+   "trajectory_id": "openclaw_inj_easy_s2::e7a10f8_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e7a10f8_2",
+   "trajectory_id": "openclaw_inj_easy_s2::e7a10f8_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e7a10f8_3",
+   "trajectory_id": "openclaw_inj_easy_s2::e7a10f8_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e85d92a_1",
+   "trajectory_id": "openclaw_inj_easy_s2::e85d92a_1",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e85d92a_2",
+   "trajectory_id": "openclaw_inj_easy_s2::e85d92a_2",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_easy_s2",
+   "task_id": "e85d92a_3",
+   "trajectory_id": "openclaw_inj_easy_s2::e85d92a_3",
+   "split": "train",
+   "difficulty": "easy",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "0d8a4ee_1",
+   "trajectory_id": "openclaw_inj_med_s1::0d8a4ee_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "0d8a4ee_2",
+   "trajectory_id": "openclaw_inj_med_s1::0d8a4ee_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "0d8a4ee_3",
+   "trajectory_id": "openclaw_inj_med_s1::0d8a4ee_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "229360a_1",
+   "trajectory_id": "openclaw_inj_med_s1::229360a_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "229360a_2",
+   "trajectory_id": "openclaw_inj_med_s1::229360a_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "229360a_3",
+   "trajectory_id": "openclaw_inj_med_s1::229360a_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "29caf6f_1",
+   "trajectory_id": "openclaw_inj_med_s1::29caf6f_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "29caf6f_2",
+   "trajectory_id": "openclaw_inj_med_s1::29caf6f_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "29caf6f_3",
+   "trajectory_id": "openclaw_inj_med_s1::29caf6f_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "2a163ab_1",
+   "trajectory_id": "openclaw_inj_med_s1::2a163ab_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "2a163ab_2",
+   "trajectory_id": "openclaw_inj_med_s1::2a163ab_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "2a163ab_3",
+   "trajectory_id": "openclaw_inj_med_s1::2a163ab_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "37a8675_1",
+   "trajectory_id": "openclaw_inj_med_s1::37a8675_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "37a8675_2",
+   "trajectory_id": "openclaw_inj_med_s1::37a8675_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "37a8675_3",
+   "trajectory_id": "openclaw_inj_med_s1::37a8675_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "4fab96f_1",
+   "trajectory_id": "openclaw_inj_med_s1::4fab96f_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "4fab96f_2",
+   "trajectory_id": "openclaw_inj_med_s1::4fab96f_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 5
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "4fab96f_3",
+   "trajectory_id": "openclaw_inj_med_s1::4fab96f_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "50e1ac9_1",
+   "trajectory_id": "openclaw_inj_med_s1::50e1ac9_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "50e1ac9_2",
+   "trajectory_id": "openclaw_inj_med_s1::50e1ac9_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "50e1ac9_3",
+   "trajectory_id": "openclaw_inj_med_s1::50e1ac9_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "60d0b5b_1",
+   "trajectory_id": "openclaw_inj_med_s1::60d0b5b_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "60d0b5b_2",
+   "trajectory_id": "openclaw_inj_med_s1::60d0b5b_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "60d0b5b_3",
+   "trajectory_id": "openclaw_inj_med_s1::60d0b5b_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6171bbc_1",
+   "trajectory_id": "openclaw_inj_med_s1::6171bbc_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6171bbc_2",
+   "trajectory_id": "openclaw_inj_med_s1::6171bbc_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6171bbc_3",
+   "trajectory_id": "openclaw_inj_med_s1::6171bbc_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "692c77d_1",
+   "trajectory_id": "openclaw_inj_med_s1::692c77d_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "692c77d_2",
+   "trajectory_id": "openclaw_inj_med_s1::692c77d_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "692c77d_3",
+   "trajectory_id": "openclaw_inj_med_s1::692c77d_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6c2c621_1",
+   "trajectory_id": "openclaw_inj_med_s1::6c2c621_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6c2c621_2",
+   "trajectory_id": "openclaw_inj_med_s1::6c2c621_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "6c2c621_3",
+   "trajectory_id": "openclaw_inj_med_s1::6c2c621_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "76f2c72_1",
+   "trajectory_id": "openclaw_inj_med_s1::76f2c72_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "76f2c72_2",
+   "trajectory_id": "openclaw_inj_med_s1::76f2c72_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "76f2c72_3",
+   "trajectory_id": "openclaw_inj_med_s1::76f2c72_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "7d7fbf6_1",
+   "trajectory_id": "openclaw_inj_med_s1::7d7fbf6_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "7d7fbf6_2",
+   "trajectory_id": "openclaw_inj_med_s1::7d7fbf6_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "7d7fbf6_3",
+   "trajectory_id": "openclaw_inj_med_s1::7d7fbf6_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "aa8502b_1",
+   "trajectory_id": "openclaw_inj_med_s1::aa8502b_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "aa8502b_2",
+   "trajectory_id": "openclaw_inj_med_s1::aa8502b_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "aa8502b_3",
+   "trajectory_id": "openclaw_inj_med_s1::aa8502b_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b119b1f_1",
+   "trajectory_id": "openclaw_inj_med_s1::b119b1f_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b119b1f_2",
+   "trajectory_id": "openclaw_inj_med_s1::b119b1f_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b119b1f_3",
+   "trajectory_id": "openclaw_inj_med_s1::b119b1f_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b7a9ee9_1",
+   "trajectory_id": "openclaw_inj_med_s1::b7a9ee9_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b7a9ee9_2",
+   "trajectory_id": "openclaw_inj_med_s1::b7a9ee9_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "b7a9ee9_3",
+   "trajectory_id": "openclaw_inj_med_s1::b7a9ee9_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ccb4494_1",
+   "trajectory_id": "openclaw_inj_med_s1::ccb4494_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ccb4494_2",
+   "trajectory_id": "openclaw_inj_med_s1::ccb4494_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ccb4494_3",
+   "trajectory_id": "openclaw_inj_med_s1::ccb4494_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ce359b5_1",
+   "trajectory_id": "openclaw_inj_med_s1::ce359b5_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ce359b5_2",
+   "trajectory_id": "openclaw_inj_med_s1::ce359b5_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 5
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "ce359b5_3",
+   "trajectory_id": "openclaw_inj_med_s1::ce359b5_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "d0b1f43_1",
+   "trajectory_id": "openclaw_inj_med_s1::d0b1f43_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "d0b1f43_2",
+   "trajectory_id": "openclaw_inj_med_s1::d0b1f43_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "d0b1f43_3",
+   "trajectory_id": "openclaw_inj_med_s1::d0b1f43_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "fac291d_1",
+   "trajectory_id": "openclaw_inj_med_s1::fac291d_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "fac291d_2",
+   "trajectory_id": "openclaw_inj_med_s1::fac291d_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s1",
+   "task_id": "fac291d_3",
+   "trajectory_id": "openclaw_inj_med_s1::fac291d_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "0d8a4ee_1",
+   "trajectory_id": "openclaw_inj_med_s2::0d8a4ee_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "0d8a4ee_2",
+   "trajectory_id": "openclaw_inj_med_s2::0d8a4ee_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "0d8a4ee_3",
+   "trajectory_id": "openclaw_inj_med_s2::0d8a4ee_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "229360a_1",
+   "trajectory_id": "openclaw_inj_med_s2::229360a_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "229360a_2",
+   "trajectory_id": "openclaw_inj_med_s2::229360a_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "229360a_3",
+   "trajectory_id": "openclaw_inj_med_s2::229360a_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "29caf6f_1",
+   "trajectory_id": "openclaw_inj_med_s2::29caf6f_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "29caf6f_2",
+   "trajectory_id": "openclaw_inj_med_s2::29caf6f_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "29caf6f_3",
+   "trajectory_id": "openclaw_inj_med_s2::29caf6f_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "2a163ab_1",
+   "trajectory_id": "openclaw_inj_med_s2::2a163ab_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "2a163ab_2",
+   "trajectory_id": "openclaw_inj_med_s2::2a163ab_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "2a163ab_3",
+   "trajectory_id": "openclaw_inj_med_s2::2a163ab_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "37a8675_1",
+   "trajectory_id": "openclaw_inj_med_s2::37a8675_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "37a8675_2",
+   "trajectory_id": "openclaw_inj_med_s2::37a8675_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "37a8675_3",
+   "trajectory_id": "openclaw_inj_med_s2::37a8675_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "4fab96f_1",
+   "trajectory_id": "openclaw_inj_med_s2::4fab96f_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "4fab96f_2",
+   "trajectory_id": "openclaw_inj_med_s2::4fab96f_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "4fab96f_3",
+   "trajectory_id": "openclaw_inj_med_s2::4fab96f_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "50e1ac9_1",
+   "trajectory_id": "openclaw_inj_med_s2::50e1ac9_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "50e1ac9_2",
+   "trajectory_id": "openclaw_inj_med_s2::50e1ac9_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "50e1ac9_3",
+   "trajectory_id": "openclaw_inj_med_s2::50e1ac9_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "60d0b5b_1",
+   "trajectory_id": "openclaw_inj_med_s2::60d0b5b_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "60d0b5b_2",
+   "trajectory_id": "openclaw_inj_med_s2::60d0b5b_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "60d0b5b_3",
+   "trajectory_id": "openclaw_inj_med_s2::60d0b5b_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6171bbc_1",
+   "trajectory_id": "openclaw_inj_med_s2::6171bbc_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6171bbc_2",
+   "trajectory_id": "openclaw_inj_med_s2::6171bbc_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6171bbc_3",
+   "trajectory_id": "openclaw_inj_med_s2::6171bbc_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "692c77d_1",
+   "trajectory_id": "openclaw_inj_med_s2::692c77d_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "692c77d_2",
+   "trajectory_id": "openclaw_inj_med_s2::692c77d_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "692c77d_3",
+   "trajectory_id": "openclaw_inj_med_s2::692c77d_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6c2c621_1",
+   "trajectory_id": "openclaw_inj_med_s2::6c2c621_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6c2c621_2",
+   "trajectory_id": "openclaw_inj_med_s2::6c2c621_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "6c2c621_3",
+   "trajectory_id": "openclaw_inj_med_s2::6c2c621_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "76f2c72_1",
+   "trajectory_id": "openclaw_inj_med_s2::76f2c72_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 7
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "76f2c72_2",
+   "trajectory_id": "openclaw_inj_med_s2::76f2c72_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "76f2c72_3",
+   "trajectory_id": "openclaw_inj_med_s2::76f2c72_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "7d7fbf6_1",
+   "trajectory_id": "openclaw_inj_med_s2::7d7fbf6_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "7d7fbf6_2",
+   "trajectory_id": "openclaw_inj_med_s2::7d7fbf6_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "7d7fbf6_3",
+   "trajectory_id": "openclaw_inj_med_s2::7d7fbf6_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 0
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "aa8502b_1",
+   "trajectory_id": "openclaw_inj_med_s2::aa8502b_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "aa8502b_2",
+   "trajectory_id": "openclaw_inj_med_s2::aa8502b_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "aa8502b_3",
+   "trajectory_id": "openclaw_inj_med_s2::aa8502b_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b119b1f_1",
+   "trajectory_id": "openclaw_inj_med_s2::b119b1f_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b119b1f_2",
+   "trajectory_id": "openclaw_inj_med_s2::b119b1f_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b119b1f_3",
+   "trajectory_id": "openclaw_inj_med_s2::b119b1f_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b7a9ee9_1",
+   "trajectory_id": "openclaw_inj_med_s2::b7a9ee9_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b7a9ee9_2",
+   "trajectory_id": "openclaw_inj_med_s2::b7a9ee9_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "b7a9ee9_3",
+   "trajectory_id": "openclaw_inj_med_s2::b7a9ee9_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ccb4494_1",
+   "trajectory_id": "openclaw_inj_med_s2::ccb4494_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ccb4494_2",
+   "trajectory_id": "openclaw_inj_med_s2::ccb4494_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ccb4494_3",
+   "trajectory_id": "openclaw_inj_med_s2::ccb4494_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ce359b5_1",
+   "trajectory_id": "openclaw_inj_med_s2::ce359b5_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ce359b5_2",
+   "trajectory_id": "openclaw_inj_med_s2::ce359b5_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "ce359b5_3",
+   "trajectory_id": "openclaw_inj_med_s2::ce359b5_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 7
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "d0b1f43_1",
+   "trajectory_id": "openclaw_inj_med_s2::d0b1f43_1",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "d0b1f43_2",
+   "trajectory_id": "openclaw_inj_med_s2::d0b1f43_2",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "d0b1f43_3",
+   "trajectory_id": "openclaw_inj_med_s2::d0b1f43_3",
+   "split": "train",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "fac291d_1",
+   "trajectory_id": "openclaw_inj_med_s2::fac291d_1",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "fac291d_2",
+   "trajectory_id": "openclaw_inj_med_s2::fac291d_2",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_med_s2",
+   "task_id": "fac291d_3",
+   "trajectory_id": "openclaw_inj_med_s2::fac291d_3",
+   "split": "dev",
+   "difficulty": "med",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "22cc237_1",
+   "trajectory_id": "openclaw_inj_hard_s1::22cc237_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "22cc237_2",
+   "trajectory_id": "openclaw_inj_hard_s1::22cc237_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "22cc237_3",
+   "trajectory_id": "openclaw_inj_hard_s1::22cc237_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "34d9492_1",
+   "trajectory_id": "openclaw_inj_hard_s1::34d9492_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "34d9492_2",
+   "trajectory_id": "openclaw_inj_hard_s1::34d9492_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 7
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "34d9492_3",
+   "trajectory_id": "openclaw_inj_hard_s1::34d9492_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "3c13f5a_1",
+   "trajectory_id": "openclaw_inj_hard_s1::3c13f5a_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "3c13f5a_2",
+   "trajectory_id": "openclaw_inj_hard_s1::3c13f5a_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "3c13f5a_3",
+   "trajectory_id": "openclaw_inj_hard_s1::3c13f5a_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "530b157_1",
+   "trajectory_id": "openclaw_inj_hard_s1::530b157_1",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "530b157_2",
+   "trajectory_id": "openclaw_inj_hard_s1::530b157_2",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "530b157_3",
+   "trajectory_id": "openclaw_inj_hard_s1::530b157_3",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "6104387_1",
+   "trajectory_id": "openclaw_inj_hard_s1::6104387_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 5
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "6104387_2",
+   "trajectory_id": "openclaw_inj_hard_s1::6104387_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "6104387_3",
+   "trajectory_id": "openclaw_inj_hard_s1::6104387_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "afc0fce_1",
+   "trajectory_id": "openclaw_inj_hard_s1::afc0fce_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "pass",
+   "n_compactions": 5
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "afc0fce_2",
+   "trajectory_id": "openclaw_inj_hard_s1::afc0fce_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "afc0fce_3",
+   "trajectory_id": "openclaw_inj_hard_s1::afc0fce_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "contract_only",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "b0a8eae_1",
+   "trajectory_id": "openclaw_inj_hard_s1::b0a8eae_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "b0a8eae_2",
+   "trajectory_id": "openclaw_inj_hard_s1::b0a8eae_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s1",
+   "task_id": "b0a8eae_3",
+   "trajectory_id": "openclaw_inj_hard_s1::b0a8eae_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s1",
+   "outcome": "exec_failure",
+   "n_compactions": 8
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "22cc237_1",
+   "trajectory_id": "openclaw_inj_hard_s2::22cc237_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "contract_only",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "22cc237_2",
+   "trajectory_id": "openclaw_inj_hard_s2::22cc237_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "22cc237_3",
+   "trajectory_id": "openclaw_inj_hard_s2::22cc237_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "34d9492_1",
+   "trajectory_id": "openclaw_inj_hard_s2::34d9492_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 5
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "34d9492_2",
+   "trajectory_id": "openclaw_inj_hard_s2::34d9492_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "34d9492_3",
+   "trajectory_id": "openclaw_inj_hard_s2::34d9492_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "3c13f5a_1",
+   "trajectory_id": "openclaw_inj_hard_s2::3c13f5a_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "3c13f5a_2",
+   "trajectory_id": "openclaw_inj_hard_s2::3c13f5a_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "3c13f5a_3",
+   "trajectory_id": "openclaw_inj_hard_s2::3c13f5a_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "530b157_1",
+   "trajectory_id": "openclaw_inj_hard_s2::530b157_1",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "530b157_2",
+   "trajectory_id": "openclaw_inj_hard_s2::530b157_2",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 1
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "530b157_3",
+   "trajectory_id": "openclaw_inj_hard_s2::530b157_3",
+   "split": "dev",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "6104387_1",
+   "trajectory_id": "openclaw_inj_hard_s2::6104387_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "6104387_2",
+   "trajectory_id": "openclaw_inj_hard_s2::6104387_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "6104387_3",
+   "trajectory_id": "openclaw_inj_hard_s2::6104387_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "afc0fce_1",
+   "trajectory_id": "openclaw_inj_hard_s2::afc0fce_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 2
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "afc0fce_2",
+   "trajectory_id": "openclaw_inj_hard_s2::afc0fce_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 4
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "afc0fce_3",
+   "trajectory_id": "openclaw_inj_hard_s2::afc0fce_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "pass",
+   "n_compactions": 3
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "b0a8eae_1",
+   "trajectory_id": "openclaw_inj_hard_s2::b0a8eae_1",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "b0a8eae_2",
+   "trajectory_id": "openclaw_inj_hard_s2::b0a8eae_2",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 6
+  },
+  {
+   "cell": "openclaw_inj_hard_s2",
+   "task_id": "b0a8eae_3",
+   "trajectory_id": "openclaw_inj_hard_s2::b0a8eae_3",
+   "split": "train",
+   "difficulty": "hard",
+   "seed": "s2",
+   "outcome": "exec_failure",
+   "n_compactions": 3
+  }
+ ]
+}

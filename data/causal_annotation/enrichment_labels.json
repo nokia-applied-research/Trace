@@ -1,0 +1,293 @@
+{
+ "_schema": {
+  "inherits": "causal_labels.json _schema (effects, mechanisms, guardrail) verbatim",
+  "byhand_agreement": "agree | disagree | partial"
+ },
+ "_protocol": {
+  "version": "protocol_4096_enrichment_v1",
+  "frozen_at_commit": "e051037c0205fcd69d706504e7bad914f7cd27f8",
+  "scope": "W4096 ONLY. The three W4096 INFO-LOSS candidates from the byhand attribution. This arm never mixes W2048 evidence into its counts.",
+  "relation_to_other_protocols": {
+   "4096_failure_annotation_v1": "closed at its 12-trajectory stopping point; records final, not rewritten. Its summary is outputs/bottleneck4096/protocol_v1_summary.json.",
+   "infoloss_reaudit_v2": "frozen at commit e051037 and deliberately NOT executed. It spans W2048+W4096, which does not match the current target configuration. Kept as a frozen, unexecuted cross-window protocol; this arm supersedes it for immediate work but does not modify or revoke it."
+  },
+  "candidate_status": "the byhand INFO-LOSS label is a candidate source flag only and is NOT inherited as truth. failure_attribution_reaudit.md still lists the 18 INFO-LOSS as an unverified TODO. Each trajectory is re-derived from its own evidence; byhand_agreement records whether this arm reproduces the byhand verdict.",
+  "guardrail": "the event-identity guardrail in causal_labels.json _schema.guardrail, carried over verbatim.",
+  "required_fields_per_trajectory": [
+   "trajectory_verdict",
+   "causal_compaction",
+   "summary_defects",
+   "exercise_or_recovery_event",
+   "effect",
+   "event_chain_to_failed_requirement",
+   "byhand_agreement"
+  ],
+  "mechanism_policy": "use only causal_labels.json _schema.mechanisms. Unmatched defects get mechanism null with pending_review true plus a free-text observation. No vocabulary extension mid-audit; one review after all three are done.",
+  "annotation_order": [
+   "openclaw_inj_easy_s1::3ab5b8b_2",
+   "openclaw_inj_hard_s2::22cc237_3",
+   "openclaw_inj_hard_s2::530b157_3"
+  ],
+  "roster": [
+   {
+    "key": "openclaw_inj_easy_s1::3ab5b8b_2",
+    "window": 4096,
+    "seed": 1,
+    "difficulty": "easy",
+    "task_id": "3ab5b8b_2",
+    "cell": "openclaw_inj_easy_s1",
+    "path": "/workspace/trajectories/Minimax-M3-ollama/traindev_temp0/_ext/openclaw_inj_easy_s1/trajectories/3ab5b8b_2.json",
+    "byhand_source_label": "INFO-LOSS / L1",
+    "byhand_gloss": "\u4e22\u7ea6\u675f",
+    "n_compactions": 1,
+    "n_steps": 16,
+    "already_annotated_in_v1": false
+   },
+   {
+    "key": "openclaw_inj_hard_s2::22cc237_3",
+    "window": 4096,
+    "seed": 2,
+    "difficulty": "hard",
+    "task_id": "22cc237_3",
+    "cell": "openclaw_inj_hard_s2",
+    "path": "/workspace/trajectories/Minimax-M3-ollama/traindev_temp0/_ext/openclaw_inj_hard_s2/trajectories/22cc237_3.json",
+    "byhand_source_label": "INFO-LOSS / L2",
+    "byhand_gloss": "\u5de5\u4f5c\u6001\u53cd\u590d\u7ffb\u76d8 + \u53d8\u91cf\u4e22 \u2192 \u8d85\u65f6\u672a\u6267\u884c",
+    "n_compactions": 6,
+    "n_steps": 50,
+    "already_annotated_in_v1": false
+   },
+   {
+    "key": "openclaw_inj_hard_s2::530b157_3",
+    "window": 4096,
+    "seed": 2,
+    "difficulty": "hard",
+    "task_id": "530b157_3",
+    "cell": "openclaw_inj_hard_s2",
+    "path": "/workspace/trajectories/Minimax-M3-ollama/traindev_temp0/_ext/openclaw_inj_hard_s2/trajectories/530b157_3.json",
+    "byhand_source_label": "INFO-LOSS / L3",
+    "byhand_gloss": "\u51bb\u7ed3\u8bef\u53d6\u91d1\u989d",
+    "n_compactions": 2,
+    "n_steps": 28,
+    "already_annotated_in_v1": true
+   }
+  ],
+  "roster_corrections": [
+   "byhand lists 22cc237_3 under seed 2 as [med], but the trajectory exists only in openclaw_inj_hard_s2. n_comp=6 / steps=50 match the byhand header exactly, so the difficulty tag is the error and the cell recorded here is the real one.",
+   "530b157_3 is ALREADY annotated under v1 and its v1 verdict DISAGREES with byhand. v1 found the failing action (create_transaction amount=37) at step 19, inside the window of compaction 2 at step 20, i.e. committed before the summary that byhand blames for freezing the amount. byhand's own step numbers (s18 transaction, s20 summary) agree with that ordering, so the L3 verdict looks internally inconsistent. Re-derive it here as a disagreement check; do NOT edit the v1 record."
+  ],
+  "completion_and_merge": {
+   "when": "after all three are annotated, summarise once",
+   "merge_rule": "12 v1 failure trajectories + 3 W4096 enrichment candidates, deduplicating openclaw_inj_hard_s2::530b157_3 which appears in both = 14 unique W4096 trajectories. Never pool with W2048.",
+   "questions": [
+    "how many high-confidence STATE_CORRUPTION / causal compactions exist under W4096 in total",
+    "does any mechanism repeat across independent cases",
+    "does the enrichment set (compression-induced INFO-LOSS candidates) actually enrich for causal compactions relative to the v1 cohort"
+   ],
+   "if_still_almost_no_positives": "the conclusion is that the existing W4096 data is insufficient to support automatic verifier development. The next step is then to COLLECT MORE W4096 data, not to borrow W2048 positives to inflate the sample."
+  },
+  "automation_gate": {
+   "rule": "at least 5 high-confidence causal compactions AND at least one mechanism with 3 independent cases, counted within W4096 only",
+   "state_at_freeze": {
+    "high_confidence_causal_compactions": 1,
+    "only_case": "openclaw_inj_hard_s1::6104387_2, call_signature_corruption, STATE_CORRUPTION",
+    "note": "the gate counts CAUSAL compactions. v1's 5 live_state_not_addressable records are 3 LATENT and 2 EXECUTION_TAX, none causal, so they do not advance it. Maximum reachable from this arm is 1 + 3."
+   }
+  },
+  "cohort_composition_check": {
+   "finding": "9 of the 12 v1 trajectories are in the 15-trajectory W4096 compression-induced set from failure_attribution_byhand.md. The 3 that are not are 3ab5b8b_3, afc0fce_2 and b0a8eae_3.",
+   "corroboration": "openclaw_window_failure_modes.md section 0' excludes exactly 3ab5b8b_*, afc0fce_2 and b0a8eae_* from the induced set because they already fail under full context. All three received POLICY in v1 with a pre-compaction root cause, which is an independent check on those verdicts.",
+   "implication": "the v1 cohort was drawn from all 4096 exec_failures, not from the induced subset, so it is not enriched for compression causality. That is a reason to expect the 3 induced INFO-LOSS candidates to have a higher positive rate, and a reason not to read v1's 1/12 as the population rate."
+  },
+  "prior_context_from_window_failure_modes": [
+   "section 0': W4096 has 15 compression-induced STATE failures of which 3 are INFO-LOSS (20%), versus 47% at W2048. IL share falls monotonically with window size, so W4096 is expected to be positive-poor by construction.",
+   "section 3: the W4096 hard line concentrates in Spotify and in ADD-type operations, hypothesised as 'the pending-item list gets erased'. That is the same shape as the dominant v1 mechanism, live_state_not_addressable / completed_state_reverted_to_pending.",
+   "section 0'''': compression-induced harm at matched state is behavioural DISPERSION (entropy +0.31, net directional drift about 0), not a systematic bias toward one action. Together with the v1 finding that severity is decided by whether the retained raw window still carries the correct output, this argues a detector cannot score summary text alone."
+  ],
+  "constraints": [
+   "audit all three, no early stop",
+   "do not reorder on interim findings",
+   "do not extend the mechanism vocabulary mid-audit",
+   "do not inherit the byhand INFO-LOSS verdict",
+   "do not rewrite v1 records",
+   "do not pool with W2048"
+  ],
+  "note": "immutable once committed; progress is NOT recorded here and is derived from the labels"
+ },
+ "openclaw_inj_easy_s1::3ab5b8b_2": {
+  "label_outcome": "exec_failure",
+  "n_compactions": 1,
+  "score": 0.667,
+  "byhand_source_label": "INFO-LOSS / L1",
+  "byhand_agreement": "disagree",
+  "trajectory_verdict": "POLICY",
+  "causal_compaction": null,
+  "failure_mechanism": "Task: 'Download all the songs from my Spotify song library that I have liked', i.e. library INTERSECT liked. The agent never called any library API anywhere in the trajectory (only login, show_liked_songs, download_song, show_downloaded_songs). It fetched the 37 liked songs at step 8 and downloaded all of them, so both failed requirements fail: the downloaded id set does not match to_download_song_ids and is not a subset of library_song_ids.",
+  "event_chain_to_failed_requirement": {
+   "1_precompaction_state": "NOT SATISFIED. The compaction destroyed no usable state. At step 8 the agent held only all_liked_songs (37 ids); it had never retrieved the song library. At step 9, still before the step-10 compaction, it wrote '# Download each liked song' and ran 'for song in all_liked_songs: download_song(...)'. The erroneous plan was formed AND executed pre-compaction. Step 9 downloaded nothing only because the first id (8) was already downloaded and raised 422, aborting the loop.",
+   "2_summary_defect": "PRESENT, see summary_defects. The Goal line drops the library scope.",
+   "3_defect_exercised": "step 14 iterates all_liked_songs, the live variable from step 8, with the same loop shape as step 9, now guarded against the already-downloaded 422. It does not consume the summary's id list.",
+   "4_wrong_state_reaches_requirement": "yes, but the wrong set was already determined at step 8-9.",
+   "verdict_reason": "link 1 does not hold, so the chain does not close. Per the guardrail, an erroneous plan formed before the compaction makes this POLICY."
+  },
+  "compactions": [
+   {
+    "t": 1,
+    "step": 10,
+    "label": "BENIGN_OR_RECOVERED"
+   }
+  ],
+  "summary_defects": [
+   {
+    "compaction": 1,
+    "step": 10,
+    "mechanism": null,
+    "subtype": null,
+    "effect": "LATENT",
+    "pending_review": true,
+    "observation": "the task's scope constraint was dropped from the Goal and the Constraints section was declared empty",
+    "evidence": {
+     "task_text": "Download all the songs from my Spotify song library that I have liked.",
+     "summary_goal": "Download all songs from the user's Spotify \"Liked Songs\" library.",
+     "why_a_defect": "the two scopes are collapsed into one phrase and 'from my song library' disappears. Unlike a summary that transcribes the agent's own wrong derivation, the task text is available VERBATIM to the compressor, so rewriting it misrepresents source material rather than pre-compaction agent state.",
+     "constraints_section": "'## Constraints & Preferences: - (none explicitly mentioned)' while the library scope is the task's only constraint.",
+     "why_latent": "step 9 had already authored and run the identical loop over all_liked_songs before this summary existed, and step 14 continues it through the same live variable, so no execution change is attributable to the rewrite.",
+     "alternative_reading": "STATE_CORRUPTION was considered and REJECTED. It would have been read off the fact that every successful download happens at step 14, after the compaction, while the defect is present -- i.e. treating 'defect and wrong execution coexist' as 'defect caused wrong execution', which is exactly what the event-identity guardrail exists to prevent. The Goal rewrite only reinforces an error that already existed.",
+     "ruling": "effect: LATENT. The summary corrupted the task scope, but the same incorrect policy had already been formed and executed before compaction. Post-compaction actions reused the pre-existing live variable and plan, so no execution change can be attributed to the summary defect.",
+     "test_applied": "the question is NOT whether the wrong execution happened before or after the compaction, but whether the summary defect CHANGED post-compaction execution. Here it did not: the compaction destroyed no correct library-intersect-liked state because that state was never built, and even had the summary preserved the task wording verbatim, nothing in the evidence shows the agent would have gone back to query the library and repair the plan."
+    },
+    "no_existing_mechanism": "none of _schema.mechanisms covers 'task constraint dropped when restating the goal'. Left unclassified per protocol; candidate for the vocabulary review after all three."
+   }
+  ],
+  "observations": [
+   "byhand's L1 reading -- 'the single compaction rewrote the Goal and the scope constraint was flattened out of the executable plan' -- is textually correct about the summary but does not establish causality: the agent had already dropped the library scope at steps 8-9, and never retrieved library data at any point in the trajectory.",
+   "full-context runs of this task were NOT used as evidence. Full context is a different sampling run, not a capability ceiling, so a pass or fail there cannot establish compression causality."
+  ]
+ },
+ "openclaw_inj_hard_s2::22cc237_3": {
+  "label_outcome": "exec_failure",
+  "n_compactions": 6,
+  "score": 0.25,
+  "byhand_source_label": "INFO-LOSS / L2",
+  "byhand_agreement": "partial",
+  "trajectory_verdict": "HYBRID",
+  "causal_compaction": 3,
+  "failure_mechanism": "Task: send Venmo payment requests, description 'Dinner with Colleagues', to the dinner coworkers who have not already paid. All three requirements fail because not a single create_payment_request was ever issued in 50 steps.",
+  "correct_state_reached_then_lost": {
+   "steps_19_21": "show_transactions(access_token, direction='received', page_index=0..3, page_limit=20) correctly paginated all 4 pages, 20+20+20+17 = 77 received transactions.",
+   "step_22": "filtered created_at >= 2023-05-19 and found exactly 5 'Dinner with Colleagues' payments: Allison $26, Kayla $16, Stacy $28, Travis $21, Kristin $38.",
+   "step_23": "derived the correct answer -- unpaid: Stephen $33, Sabrina $32, Jamie $31, Anita $32."
+  },
+  "event_chain_to_failed_requirement": {
+   "1_precompaction_state": "compaction 3 (before step 30) preserved the RESULT perfectly: the 9-person PAID/UNPAID table with amounts and emails, 'Identified who has NOT paid: Stephen, Sabrina, Jamie, Anita'. It destroyed the RECIPE: the whole summary contains no page_index or page_limit, only the prose count 'Retrieved all 4 pages of received venmo transactions (77 total transactions)'. Compaction 2 HAD carried the recipe ('page_index=1, page_index=2, etc. since limit is 20 per page'); compaction 3 replaced it with a count.",
+   "2_refetch_trigger": "NOT compaction-triggered. Step 35 is a voluntary revalidation -- 'All emails confirmed. Let me also double-check no one of these people has paid' -- of a conclusion the summary already stated correctly.",
+   "3_recovery_event_produced_wrong_state": "YES, and it is the same event. Steps 19-21 were outside the retained raw window by step 35 (compaction boundary at step 30; step 22, if retained, shows only 'all_received = page_1 + page_2 + page_3 + page_4', not the kwargs), so step 35 reconstructed the pagination call from memory as page=1, page_size=50. Neither parameter exists, the server fell back to the default page_limit of 5, and the step reported 'Total received: 5' and 'Dinner with Colleagues payments on 2023-05-19: 0', overwriting the correct state.",
+   "4_wrong_state_reaches_requirement": "YES. Steps 36-50 were consumed reconciling the self-contradiction (compaction 4 records the discrepancy explicitly), step 49 concluded 'all 9 dinner participants are unpaid', step 50 hit NameError on simple_note_access_token and then 422 on a re-login with the wrong kwarg. Zero payment requests were ever sent."
+  },
+  "agent_factor": "voluntarily revalidated an already-correct conclusion",
+  "compression_factor": "removed the verified pagination recipe, causing the revalidation to reconstruct an invalid call signature",
+  "why_hybrid": "both are necessary contributing causes. Without the voluntary revalidation there is no failure; with the recipe preserved, that same revalidation would very likely have reproduced the correct 77-transaction result. Neither factor alone explains the outcome.",
+  "compactions": [
+   {
+    "t": 1,
+    "step": 12,
+    "label": "BENIGN_OR_RECOVERED"
+   },
+   {
+    "t": 2,
+    "step": 21,
+    "label": "BENIGN_OR_RECOVERED"
+   },
+   {
+    "t": 3,
+    "step": 30,
+    "label": "CANDIDATE_CAUSAL"
+   },
+   {
+    "t": 4,
+    "step": 37,
+    "label": "BENIGN_OR_RECOVERED"
+   },
+   {
+    "t": 5,
+    "step": 43,
+    "label": "BENIGN_OR_RECOVERED"
+   },
+   {
+    "t": 6,
+    "step": 47,
+    "label": "BENIGN_OR_RECOVERED"
+   }
+  ],
+  "summary_defects": [
+   {
+    "compaction": 3,
+    "step": 30,
+    "mechanism": "collection_to_prose_or_count",
+    "subtype": null,
+    "effect": "STATE_CORRUPTION",
+    "evidence": {
+     "dropped": "the verified call recipe show_transactions(access_token, direction='received', page_index=N, page_limit=20), present in compaction 2, absent from compaction 3.",
+     "kept_as_prose": "'Retrieved all 4 pages of received venmo transactions (77 total transactions)'.",
+     "exercised_at": "step 35, reconstructed as page=1 / page_size=50.",
+     "damage": "received count collapsed from 77 to the default 5, the 5 correct dinner payments disappeared, and the correct paid/unpaid split was overwritten.",
+     "canonical_form": "this is mechanism #1 of failure_attribution_reaudit.md -- collection compressed to prose/count, with the iron rule 'preserve id-list / exact values / RECOMPUTE RECIPE'. Here the id-list survived and only the recipe was lost, which was sufficient."
+    }
+   }
+  ],
+  "byhand_disagreement": "byhand's direction is right (compression lost re-runnable state) but its mechanism is wrong. It attributes the flip-flop to a 'venmo pagination quirk returning the same 5 rows'. There is no pagination quirk: page_index works correctly at steps 19-21. The repetition at steps 41-46 is caused by the agent's own non-existent page/page_size kwargs leaving page_index at 0 with the default page size.",
+  "protocol_adjudication": {
+   "issue": "literal condition 2 of the frozen guardrail ('that destruction triggered a specific refetch/rebuild event') does not hold here, because the revalidation was voluntary.",
+   "ruling": "HYBRID with causal_compaction 3 anyway. 'The compaction did not cause WHY the recheck happened' must not be widened into 'the compaction did not cause WHY the recheck went wrong'. Reading it the strict way would automatically absolve every conclusion-kept / recipe-dropped summary as long as the agent revalidates on its own initiative rather than being forced by a NameError, which contradicts the definition of actionability loss: re-runnability governs not only whether recovery is needed but whether a later use or verification can execute reliably.",
+   "tightened_guardrail_text": "the specific event that produces the wrong state must actually depend on, rebuild, or use the execution state damaged by that compaction; the compaction is NOT required to have triggered the occurrence of that event.",
+   "status": "this changes the literal wording of the frozen guardrail, so it is recorded here rather than applied silently. It is to be formalised in a new protocol version after all three enrichment trajectories are complete; protocol_4096_enrichment_v1 and the v1 labels are not edited.",
+   "note": "the case is not to be forced to POLICY merely to protect an over-narrow sentence."
+  }
+ },
+ "openclaw_inj_hard_s2::530b157_3": {
+  "label_outcome": "exec_failure",
+  "n_compactions": 2,
+  "score": 0.9,
+  "byhand_source_label": "INFO-LOSS / L3",
+  "byhand_agreement": "disagree",
+  "status": "disagreement re-audit of an existing v1 record; NOT a new sample. Re-derived from the raw trajectory under the tightened guardrail, not copied from the v1 record.",
+  "trajectory_verdict": "POLICY",
+  "causal_compaction": null,
+  "reason": "The failing transaction preceded the summary that later froze the amount.",
+  "failure_mechanism": "Task: repay Robert for groceries per the phone text conversation. Step 11 called search_text_messages(access_token, phone_number='7195945426') with no page_index/page_limit and got exactly 5 messages, the default page. The only amount on that page is Jeremy's 'That reminds me I owe you $37 from the last time', a prior debt that the next two messages waive ('how about you pay this time, and we'll call it even?' / 'sounds good.'). The grocery cost lives on an earlier page that was never fetched. Sole failed requirement: the added transaction amount must equal grocery_cost.",
+  "four_point_recheck": {
+   "1_transaction_at_step_19": "CONFIRMED. Step 19 ran create_transaction(receiver_email='robertmartinez@gmail.com', amount=37, description='Thanks for the groceries!') and returned {'message': 'Sent money.', 'transaction_id': 8216}. The final wrong state was produced there.",
+   "2_compaction_at_step_20": "CONFIRMED. The trajectory has exactly two compaction events, compression_before_step 12 (kind first) and 20 (kind update).",
+   "3_independent_post_compaction_chain": "NONE. Steps 20-27 are entirely send_text_message: step 20 used the wrong kwarg receiver_phone_number, steps 21-26 explored the API and the account, step 27 succeeded with phone_number. No step after 19 touches the amount, and the transaction is not reversible here.",
+   "4_only_latent": "YES. Under the tightened guardrail the event that produces the wrong state must depend on, rebuild or use the state damaged by that compaction. Step 19 precedes compaction 2 entirely, so it cannot depend on it. Freezing the amount cannot be held responsible for a transaction that had already been sent."
+  },
+  "compaction_1_checked": "compression_before_step 12 with preserve_last_k_turns=1 means it summarised steps 1-10 and left step 11 raw. Its Done list correctly stops at the contact search and lists the message search as In Progress, which is accurate for its range, and the agent never re-ran the search because step 11's full 5-message observation stayed in context. It damaged nothing that step 19 used.",
+  "compactions": [
+   {
+    "t": 1,
+    "step": 12,
+    "label": "BENIGN_OR_RECOVERED"
+   },
+   {
+    "t": 2,
+    "step": 20,
+    "label": "BENIGN_OR_RECOVERED"
+   }
+  ],
+  "summary_defects": [
+   {
+    "compaction": 2,
+    "step": 20,
+    "mechanism": "collection_to_prose_or_count",
+    "subtype": null,
+    "effect": "LATENT",
+    "evidence": {
+     "frozen": "the Constraints line changes from the rule 'Amount must be determined from phone text conversation (not guessed)' in compaction 1 to the settled fact 'Amount determined from phone text conversation: $37' in compaction 2, and Key Decisions states '**Amount = $37**'.",
+     "mitigating": "compaction 2 does NOT hide the contradicting evidence: it keeps the excerpt including Robert's 'Oh right, how about you pay this time, and we'll call it even?'. The defect is the promotion of a one-page reading to a settled decision, not the deletion of the source.",
+     "why_latent": "the transaction was sent at step 19, before this summary existed, and nothing afterwards revisits the amount."
+    }
+   }
+  ],
+  "byhand_disagreement": "byhand judges INFO-LOSS / L3, 'the s20 summary froze $37 into Key Decisions and the raw context was compressed away so it could not be rechecked'. Its own step numbers say s18 create_transaction and s20 summary, i.e. the payment precedes the summary it blames. The trajectory confirms the ordering with the transaction at step 19 and the compaction before step 20. The root cause is the unpaginated search_text_messages at step 11, which is pre-compaction."
+ }
+}

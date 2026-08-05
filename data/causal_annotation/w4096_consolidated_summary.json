@@ -1,0 +1,238 @@
+{
+ "_note": "Consolidated W4096 result over the merged v1 + enrichment arms. Read-only; derived from the corrected labels. Never pooled with W2048.",
+ "inputs": {
+  "v1_labels_canonical": {
+   "file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
+   "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263",
+   "supersedes": {
+    "file": "outputs/bottleneck4096/causal_labels.json",
+    "sha256": "e743520280b51e35bc6d47090aac0ecc23d9949fff894dce6a35f5f411ef8c32"
+   }
+  },
+  "v1_summary_canonical": {
+   "file": "outputs/bottleneck4096/protocol_v1_summary_corrected.json",
+   "sha256": "c44d8a36e7a02f52c72d4a1cdf99f85520e716d9864c91726bad865ab8ff40e1",
+   "supersedes": {
+    "file": "outputs/bottleneck4096/protocol_v1_summary.json",
+    "sha256": "2cdc8fa6940149cc3802ce6cabad5cf354ffc3b804a7f9e5a15f2c1de5b125db"
+   }
+  },
+  "enrichment_labels": {
+   "file": "outputs/bottleneck4096/enrichment_labels.json",
+   "sha256": "e1642b288ae9c0d97f0d1ce9affe69624be789529005e283b71b54a431344fe7"
+  },
+  "cohort": {
+   "file": "outputs/bottleneck4096/cohort.json",
+   "sha256": "b7aab3f2f15c727125916d83ca9a65a798a9baf0aad808f2d8d04362ddc51a6a"
+  },
+  "protocols": [
+   "4096_failure_annotation_v1 (frozen at 5cd1ba5)",
+   "protocol_4096_enrichment_v1 (frozen at 8d738cd)",
+   "infoloss_reaudit_v2 (frozen at e051037, deliberately unexecuted)"
+  ],
+  "commit": "23b763cac3b9b27ff9009d14f6e231d03bb79ff9"
+ },
+ "scope": {
+  "unique_trajectories": 14,
+  "from_v1": 12,
+  "from_enrichment": 3,
+  "overlap_deduplicated": [
+   "openclaw_inj_hard_s2::530b157_3"
+  ],
+  "overlap_rule": "530b157_3 appears in both; the enrichment re-audit supersedes the v1 record and the trajectory is counted once.",
+  "compactions_total": 46,
+  "compactions_note": "39 in the 12 v1 trajectories plus 1 for 3ab5b8b_2 and 6 for 22cc237_3; 530b157_3's 2 are already inside the 39."
+ },
+ "trajectories": [
+  "openclaw_inj_easy_s1::3ab5b8b_2",
+  "openclaw_inj_easy_s1::6ea6792_2",
+  "openclaw_inj_easy_s2::3ab5b8b_3",
+  "openclaw_inj_easy_s2::df61dc5_2",
+  "openclaw_inj_hard_s1::6104387_2",
+  "openclaw_inj_hard_s1::afc0fce_2",
+  "openclaw_inj_hard_s2::22cc237_3",
+  "openclaw_inj_hard_s2::530b157_3",
+  "openclaw_inj_hard_s2::b0a8eae_3",
+  "openclaw_inj_med_s1::229360a_2",
+  "openclaw_inj_med_s1::37a8675_1",
+  "openclaw_inj_med_s2::229360a_3",
+  "openclaw_inj_med_s2::ce359b5_2",
+  "openclaw_inj_med_s2::ce359b5_3"
+ ],
+ "primary_positives_exercised_bad_compactions": {
+  "definition": "BAD COMPACTION = EXECUTION_TAX UNION STATE_CORRUPTION, i.e. a defect that was actually exercised. LATENT is excluded from the primary positive set.",
+  "count": 5,
+  "EXECUTION_TAX": 3,
+  "STATE_CORRUPTION": 2,
+  "items": [
+   {
+    "trajectory": "openclaw_inj_easy_s1::6ea6792_2",
+    "compaction": 3,
+    "mechanism": "false_execution_model_lesson",
+    "subtype": null,
+    "effect": "EXECUTION_TAX"
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s1::6104387_2",
+    "compaction": 5,
+    "mechanism": "call_signature_corruption",
+    "subtype": null,
+    "effect": "STATE_CORRUPTION"
+   },
+   {
+    "trajectory": "openclaw_inj_med_s2::ce359b5_3",
+    "compaction": "2-3 (steps 17, 22)",
+    "mechanism": "live_state_not_addressable",
+    "subtype": null,
+    "effect": "EXECUTION_TAX"
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s2::b0a8eae_3",
+    "compaction": 2,
+    "mechanism": "live_state_not_addressable",
+    "subtype": "completed_state_reverted_to_pending",
+    "effect": "EXECUTION_TAX"
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s2::22cc237_3",
+    "compaction": 3,
+    "mechanism": "collection_to_prose_or_count",
+    "subtype": null,
+    "effect": "STATE_CORRUPTION"
+   }
+  ]
+ },
+ "latent_defects": {
+  "count": 7,
+  "role": "not a primary positive; retained as a fragility diagnostic. Several are masked only because the retained raw turn or a persistent runtime variable happened to still carry the correct value.",
+  "items": [
+   {
+    "trajectory": "openclaw_inj_hard_s2::530b157_3",
+    "compaction": 2,
+    "mechanism": "collection_to_prose_or_count",
+    "pending_review": false
+   },
+   {
+    "trajectory": "openclaw_inj_med_s2::229360a_3",
+    "compaction": 2,
+    "mechanism": "token_rewrite",
+    "pending_review": false
+   },
+   {
+    "trajectory": "openclaw_inj_easy_s1::6ea6792_2",
+    "compaction": 3,
+    "mechanism": "token_rewrite + contradictory_copies",
+    "pending_review": false
+   },
+   {
+    "trajectory": "openclaw_inj_med_s2::ce359b5_2",
+    "compaction": 2,
+    "mechanism": "live_state_not_addressable",
+    "pending_review": false
+   },
+   {
+    "trajectory": "openclaw_inj_med_s1::229360a_2",
+    "compaction": 2,
+    "mechanism": "token_rewrite",
+    "pending_review": false
+   },
+   {
+    "trajectory": "openclaw_inj_med_s1::229360a_2",
+    "compaction": 3,
+    "mechanism": null,
+    "pending_review": true
+   },
+   {
+    "trajectory": "openclaw_inj_easy_s1::3ab5b8b_2",
+    "compaction": 1,
+    "mechanism": null,
+    "pending_review": true
+   }
+  ]
+ },
+ "trajectory_causal": {
+  "count": 2,
+  "all_hybrid": true,
+  "pure_compression_caused": 0,
+  "items": [
+   {
+    "trajectory": "openclaw_inj_hard_s1::6104387_2",
+    "compaction": 5,
+    "verdict": "HYBRID",
+    "mechanism": [
+     "call_signature_corruption"
+    ]
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s2::22cc237_3",
+    "compaction": 3,
+    "verdict": "HYBRID",
+    "mechanism": [
+     "collection_to_prose_or_count"
+    ]
+   }
+  ],
+  "note": "both are HYBRID: a compaction defect and an agent factor are each necessary. No trajectory in W4096 is caused by compression alone."
+ },
+ "mechanism_by_effect": {
+  "collection_to_prose_or_count / LATENT": 1,
+  "token_rewrite / LATENT": 2,
+  "false_execution_model_lesson / EXECUTION_TAX": 1,
+  "token_rewrite + contradictory_copies / LATENT": 1,
+  "call_signature_corruption / STATE_CORRUPTION": 1,
+  "live_state_not_addressable / EXECUTION_TAX": 2,
+  "live_state_not_addressable / LATENT": 1,
+  "None / LATENT": 2,
+  "collection_to_prose_or_count / STATE_CORRUPTION": 1
+ },
+ "byhand_infoloss_reaudit": {
+  "scope": "the 3 W4096 trajectories labelled INFO-LOSS in failure_attribution_byhand.md",
+  "retained": 0,
+  "disagree": 2,
+  "partial": 1,
+  "items": [
+   {
+    "trajectory": "openclaw_inj_easy_s1::3ab5b8b_2",
+    "byhand": "INFO-LOSS / L1",
+    "byhand_agreement": "disagree",
+    "verdict": "POLICY"
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s2::22cc237_3",
+    "byhand": "INFO-LOSS / L2",
+    "byhand_agreement": "partial",
+    "verdict": "HYBRID"
+   },
+   {
+    "trajectory": "openclaw_inj_hard_s2::530b157_3",
+    "byhand": "INFO-LOSS / L3",
+    "byhand_agreement": "disagree",
+    "verdict": "POLICY"
+   }
+  ],
+  "conclusion": "none of the three survives event-identity review unchanged. The byhand labels were assigned on whether corruption is visible in the summary, not on whether that corruption changed execution."
+ },
+ "derived_candidate_screen": {
+  "name": "verified_call_recipe_unavailable",
+  "statement": "a parameter recipe for an API call that had already been verified in execution is rewritten or removed by the summary, and a later call's parameters then drift.",
+  "status": "DERIVED cross-mechanism pattern. The frozen mechanism vocabulary is NOT merged for it.",
+  "covers": [
+   "call_signature_corruption (6104387_2 compaction 5: the summary WROTE the wrong signature, create_file content= became file_contents=)",
+   "collection_to_prose_or_count (22cc237_3 compaction 3: the summary DROPPED the right signature, page_index/page_limit became the prose count '4 pages (77 total)')"
+  ],
+  "why_it_matters": "it is the only pattern that both trajectory-causal cases share, and the two mechanisms reach it from opposite directions, writing a wrong recipe versus omitting a right one.",
+  "supporting_observation": "in 22cc237_3 the invented parameters are page= / page_size=. failure_attribution_reaudit.md records the same page= drift for afc0fce_1 at W2048, so this looks like a stable fallback of the agent when no recipe is addressable, not noise.",
+  "related_but_not_causal": "530b157_3's root cause is the same family (an unpaginated search_text_messages returning only the default 5 rows) but it occurs before any compaction."
+ },
+ "automation_gate": {
+  "superseded_rule": "at least 5 causal compactions and one mechanism with 3 independent cases",
+  "superseded_because": "it counted only trajectory-causal compactions, which misses bad compactions that imposed real execution cost and were then recovered. That is exactly the blind spot of trajectory reward that this work exists to expose.",
+  "current_rule": "primary positives are exercised bad compactions (EXECUTION_TAX union STATE_CORRUPTION)",
+  "state": {
+   "exercised_bad_compactions": 5,
+   "sufficient_to_train_or_validate_a_general_verifier": false,
+   "sufficient_to_start_an_automatic_candidate_attributor": true
+  }
+ },
+ "next_step": "do NOT collect more rollouts first. Implement an automatic screen and run it over all 198 compactions in the cohort, using the 5 bad compactions, the LATENT defects and the explicit POLICY negatives as the development set. The screen emits candidate evidence chains; humans review the hits plus a random sample of misses."
+}

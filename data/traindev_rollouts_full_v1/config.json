@@ -1,0 +1,94 @@
+{
+ "experiment": "traindev_rollouts_full_v1",
+ "purpose": "data collection and coverage only. No verifier was redesigned, no AUROC computed, no horizon selected, no manual causal label consulted, no sample dropped for looking anomalous.",
+ "source_commit": "c3e2e71a0d5dae2b59a290a461090aa729717a51",
+ "scope": {
+  "dataset": "AppWorld train+dev, window 4096",
+  "cells": [
+   "openclaw_inj_easy_s1",
+   "openclaw_inj_easy_s2",
+   "openclaw_inj_med_s1",
+   "openclaw_inj_med_s2",
+   "openclaw_inj_hard_s1",
+   "openclaw_inj_hard_s2"
+  ],
+  "selection": "every recorded trajectory and every real compaction event; no filtering on outcome or annotation",
+  "no_new_task_trajectories_generated": true
+ },
+ "model": "minimax-m3",
+ "decoding": {
+  "temperature_passed": 0.0,
+  "max_tokens": 2048,
+  "seeds": "SEED_BASE + sample_index",
+  "EFFECTIVE_BEHAVIOUR": "the ollama endpoint ignores temperature (SESSION_HANDOFF.md:182-183) and MiniMax is non-deterministic even at temp 0 (line 970); independence of the samples comes from endpoint sampling. Frozen values are passed through unchanged."
+ },
+ "samples_per_rendering": {
+  "later_compaction": 3,
+  "first_compaction": 5
+ },
+ "max_primary_actions": 5,
+ "horizons_available_per_rollout": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "horizon_note": "one 5-action rollout supplies every k prefix; horizons are never resampled separately.",
+ "pre_construction": {
+  "later_compaction": "previous_summary_plus_raw_suffix -- S_(t-1) spliced into the first user prompt as a HISTORY_SUMMARY block, followed by the raw suffix from the previously preserved turn through the currently preserved turn. Identical to the same-base construction.",
+  "first_compaction": "full_raw_prefix -- the complete raw interaction prefix the agent actually saw before the first compression replacement, rebuilt as native tool turns with NO HISTORY_SUMMARY block. No previous summary is fabricated, the prefix is not truncated to 4096, and no baseline substitutes for it."
+ },
+ "post_construction": "the real summary of that compaction spliced as a HISTORY_SUMMARY block plus the single raw turn the system retained.",
+ "preserve_last_k_turns": 1,
+ "environment_restoration": {
+  "method": "deterministic prefix replay into a fresh env, once per rollout",
+  "why_not_snapshot": "AppWorld's save_state/load_state snapshots only the app databases, not the IPython bindings that post-compaction execution depends on, and load_state is process-global. Replay also re-establishes those live bindings.",
+  "replay_identity": "sha256(task_id, split, compression_before_step, prefix codes). Not an AppWorld snapshot id.",
+  "isolation": "one env and one unique experiment_name per rollout, one rollout per process, env.close() at the end."
+ },
+ "frozen": [
+  "downstream model",
+  "decoding configuration",
+  "agent system prompt (ACON default ICL template, prompt_file=None)",
+  "AppWorld tool interface (APPWORLD_EXECUTE_PYTHON_TOOL)",
+  "parser",
+  "compaction summaries",
+  "retained-turn policy",
+  "primary-action extraction (scripts/threeway_rollout.py::sigs+canon)",
+  "exact/function signature normalization"
+ ],
+ "error_classification": {
+  "contract": "an action is blocked/error iff its real AppWorld observation starts with 'Execution failed. Traceback:' or equals 'No code available to execute.'",
+  "source": "appworld/environment.py::AppWorld.execute lines 466-551",
+  "covers": [
+   "unsafe syntax guard",
+   "python syntax error",
+   "execution timeout",
+   "python runtime exception",
+   "HTTP API failure folded into the traceback via add_http_exception_message=True",
+   "harness max-executions exception"
+  ],
+  "not_used": [
+   "LLM judgement",
+   "keyword search for the word 'error' in stdout",
+   "any semantic reading of the observation body"
+  ],
+  "subtype_rule": "subtypes below are DIAGNOSTIC only and never enter a score; they read the structured markers inside the traceback",
+  "truncation_note": "observations are stored truncated at 4000 chars, which cannot affect detection because the contract prefix is at the start of the observation"
+ },
+ "error_rules_unchanged_this_round": true,
+ "reuse_key": [
+  "trajectory_id",
+  "boundary_id",
+  "rendering",
+  "sample_index",
+  "context_hash",
+  "replay_identity"
+ ],
+ "reuse_source": "/mnt/persist/workspace/trace-v2/motivation/outputs/bottleneck4096/rollout_replay_verifier_v1/rollouts.jsonl",
+ "runner": {
+  "workers": 8,
+  "resumable": true
+ }
+}

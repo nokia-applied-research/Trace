@@ -1,0 +1,35 @@
+{
+ "experiment": "bottleneck4096",
+ "metrics": [
+  "L_rev",
+  "L_bup"
+ ],
+ "G": "not implemented, not sampled",
+ "window": 4096,
+ "summaries": "recorded verbatim from events[].summary; zero compressor calls",
+ "compressor_calls": 0,
+ "cohort_sha256": "65e17c5819e0cba5fcf80517f74501f131a301774be00a2c37f6d9aa62c6a5aa",
+ "n_cases": 24,
+ "n_controls": 24,
+ "n_exact_count_pairs": 14,
+ "sampling": {
+  "consumer_model": "minimax-m3",
+  "probe_temp": 0.7,
+  "consumer_max_tokens": 8192,
+  "action_normalization": "appworld_transition_verifier.action_key(field='exact')",
+  "n_half": 12,
+  "n_samples": 24,
+  "seed_protocol": "bottleneck4096.v1: sid_seed(ctx_key, sample_id, attempt)"
+ },
+ "store": "outputs/bottleneck4096/samples/{ctx_key}/{sid}.json",
+ "unique_contexts": 546,
+ "contexts_by_role_membership": {
+  "raw": 198,
+  "sum": 198,
+  "pre": 150
+ },
+ "total_samples": 13104,
+ "excluded_trajectories": {},
+ "excluded_boundaries": {},
+ "metadata_sha256": "eb25606ce2362e656c8e58f6850373ef0052716d6bd3448630e42fda5deff39d"
+}

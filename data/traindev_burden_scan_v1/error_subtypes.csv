@@ -1,0 +1,14 @@
+error_class,pre_count,post_count,post_minus_pre,ratio_post_over_pre
+python_NameError,37,208,171,5.621621621621622
+api_http_401_missing_access_token_param,73,174,101,2.3835616438356166
+api_http_422,128,147,19,1.1484375
+python_KeyError,35,133,98,3.8
+python_Exception,15,117,102,7.8
+python_TypeError,18,54,36,3.0
+api_http_401_bad_token_variable,17,51,34,3.0
+python_other,30,41,11,1.3666666666666667
+api_http_401_bad_token_value,7,36,29,5.142857142857143
+python_AttributeError,5,33,28,6.6
+api_http_409,3,7,4,2.3333333333333335
+syntax_error,3,6,3,2.0
+python_ValueError,0,1,1,

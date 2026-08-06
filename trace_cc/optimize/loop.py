@@ -177,9 +177,59 @@ headings or their order and hierarchy, or the Final Deliverable block. Return th
 eleven flat keys as JSON, nothing else.
 </immutable-contract>"""
 
+#: Ask the proposer to check the policy against the consuming agent's own
+#: instructions before writing. Without this, a policy can contradict the
+#: environment outright -- one round shipped a rule that Python state does not
+#: persist between cells, which that agent's instructions explicitly guarantee it
+#: does. It names no instruction, so it says what to CHECK, not what to write.
+AUDIT_FIRST = """<audit-first>
+Before you write anything, audit the CURRENT policy against
+<downstream-agent-contract>. Go through the agent's instructions and ask, for each:
+
+  * does the policy make the summary carry what the agent needs in order to obey
+    that instruction, and
+  * does any part of the policy state something that instruction contradicts?
+
+The contract describes the environment the summaries are consumed in. A policy
+claim about how that environment behaves is either supported by the contract or it
+is wrong; do not write one that the contract does not support, and do not carry
+one forward from the current policy if the contract contradicts it.
+
+Report what you found. Every candidate must include a `contract_findings` list.
+</audit-first>"""
+
+#: Aimed at the summary the compressor emits, not at how tersely the policy is
+#: worded. A policy whose own text said "prefer completeness over brevity"
+#: produced summaries with a median of 3476 tokens against the base policy's 1023,
+#: and was compacted 5.85 times per task against 2.45 -- each compaction another
+#: chance to lose something.
+SUMMARY_SIZE = """<summary-size-requirement>
+Judge your policy by the SUMMARY it will make the compressor emit, not by how
+briefly the policy itself is worded. Write as much policy text as the job needs.
+
+The summary replaces the conversation it covers and is re-read at every later step,
+so its size is a running cost. It must stay a small fraction of the interaction it
+replaces. A summary that keeps growing until it fills the context budget has
+defeated its own purpose: the compressor will then be invoked again almost
+immediately, and every invocation is another chance to lose something.
+
+So for every line the policy tells the compressor to write, require that some later
+step will read that line and act differently for having read it. Concretely:
+
+  * a value a later call will pass as an argument: keep, verbatim;
+  * a list: keep only while later steps still iterate it, and replace it with the
+    derived result as soon as the derivation is done;
+  * how a conclusion was reached: drop once the conclusion itself is recorded;
+  * anything already stated in another section: state it once.
+
+Do not write rules of the form "preserve everything", "never condense", "prefer
+completeness over brevity", or "retain in full" -- they make the summary grow
+without bound.
+</summary-size-requirement>"""
+
 
 def build_proposer_prompt(current_policy, pairs, *, system_excerpt="",
-                          round_note="") -> str:
+                          round_note="", audit=True, summary_size=True) -> str:
     """Assemble the proposer prompt: preference labels and nothing measured.
 
     The proposer sees the current policy, the downstream agent's own contract,
@@ -194,21 +244,37 @@ def build_proposer_prompt(current_policy, pairs, *, system_excerpt="",
     Wrong ideas are filtered downstream by scoring instead.
     """
     out = [IMMUTABLE_CONTRACT, ""]
-    if round_note:
-        out += [f"<round-kind>\n{round_note}\n</round-kind>", ""]
-    if system_excerpt:
-        out += ["<downstream-agent-system-prompt>", system_excerpt,
-                "</downstream-agent-system-prompt>", ""]
     out += ["<current-policy>"]
     for slot in PL.POLICY_SLOTS:
         out.append(f"[{slot}]\n{PL.slot_value(current_policy, slot)}")
-    out += ["</current-policy>", "", f"<contrastive-pairs n={len(pairs)}>"]
-    for i, p in enumerate(pairs, 1):
-        out += [f"<pair index={i} boundary={p['boundary_id']}>",
-                "<better-summary>", p["best"]["summary"], "</better-summary>",
-                "<worse-summary>", p["worst"]["summary"], "</worse-summary>",
-                "</pair>"]
-    out += ["</contrastive-pairs>"]
+    out += ["</current-policy>", ""]
+    if system_excerpt:
+        out += ["<downstream-agent-contract>", system_excerpt,
+                "</downstream-agent-contract>", ""]
+        if audit:
+            out += [AUDIT_FIRST, ""]
+    if summary_size:
+        out += [SUMMARY_SIZE, ""]
+    if round_note:
+        out += [f"<round-kind>\n{round_note}\n</round-kind>", ""]
+
+    out += [f'<contrastive-summaries count="{len(pairs)}">', ""]
+    for i, p in enumerate(pairs):
+        # The preferred summary alternates between the A and B slot, so slot
+        # position carries no signal and the proposer cannot anchor on it.
+        a_is_best = i % 2 == 0
+        a, b = (p["best"], p["worst"]) if a_is_best else (p["worst"], p["best"])
+        out.append(f'<contrastive-summary boundary_id="{p["boundary_id"]}">')
+        for label, key in (("Task", "task"), ("Previous Summary", "prev_summary"),
+                           ("New History / Delta", "delta")):
+            if p.get(key):
+                out += [f"\n{label}:", "<<<", p[key], ">>>"]
+        out += ["\nSummary A:", "<<<", a["summary"], ">>>",
+                "\nSummary B:", "<<<", b["summary"], ">>>",
+                "\nBehavioral Preference:",
+                "A > B" if a_is_best else "B > A",
+                "", "</contrastive-summary>", ""]
+    out += ["</contrastive-summaries>"]
     return "\n".join(out)
 
 

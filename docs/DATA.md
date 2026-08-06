@@ -4,7 +4,7 @@
 analysis code; the code reads it and writes to `results/`. Most subdirectories
 carry their original `README.md`, kept as written at the time.
 
-## `traindev_rollouts_full_v1/` — the primary collection (58 MB)
+## `traindev_rollouts/` — the primary collection (58 MB)
 
 The cohort everything else rests on.
 
@@ -39,7 +39,7 @@ Every entry is verified against its recorded `historical_action_set_hash`, both 
 export time (`tools/export_historical_sets.py`, 590/590) and in
 `tests/test_reproduction.py`.
 
-## `traindev_burden_scan_v1/` — plot-ready tables (5.3 MB)
+## `burden_scan/` — plot-ready tables (5.3 MB)
 
 The output of `trace_cc.scan`, shipped so figures can be drawn without a 3-minute
 recompute. `python -m trace_cc.scan` regenerates all six CSVs **byte-identically**.
@@ -54,7 +54,7 @@ recompute. `python -m trace_cc.scan` regenerates all six CSVs **byte-identically
 | `error_subtypes.csv` | PRE vs POST blocked-action composition |
 | `scan_summary.json` | headline table, provenance, the error contract |
 
-## `rollout_replay_verifier_v1/` — the pilot collection (9.1 MB)
+## `rollout_replay_pilot/` — the pilot collection (9.1 MB)
 
 900 rollouts over 150 boundaries: the first pass, whose rollouts were later reused
 inside the full collection after their `context_hash` was confirmed byte-identical.
@@ -72,27 +72,45 @@ scored against.
 | `system_prompt.jinja` | the compressor's system prompt. |
 | `final_deliverable.immutable.md` | the `## Final Deliverable` contract block, kept as a **separate** fragment. It sits between `## Next Steps` and `## Critical Context`, so if it were part of the decomposed base it would fall inside the `sections.next_steps` slot and become editable. `policy.add_contract` inserts it at deploy time, and the decomposer recognises it as a fixed span if already present. |
 
-**Only the optimizer and this base policy are shipped.** Candidate policies, their
-summaries, rollouts, scores, proposer prompts and per-round logs from past runs
-are excluded: they are artifacts of one model against one cohort.
+## `compression_policy_optimized/` — the optimized policy (372 KB)
+
+What `trace_cc.optimize` produced from the base policy above.
+
+| file | contents |
+|---|---|
+| `candidate_1.json` … `candidate_5.json` | the five policies, as the eleven editable slots, in the shape `policy.extract_p0` returns. `policy.build_update_template` renders one into a deployable template. |
+| `manifest.json` | per candidate: `policy.policy_sha` of the candidate, the rendered template length, and the audit findings the proposer reported against the consuming agent's instructions. Both numbers are reproducible from this repo. |
+| `proposer_prompt.txt` | the prompt in readable form, with the twelve evidence examples collapsed to a skeleton. |
+| `proposer_prompt.full.txt` | the byte-exact prompt that was sent, evidence included. |
+
+The audit findings are the proposer's own report, not a score, and take no part in
+selection. Nothing measured appears anywhere in the prompt; `tests/test_optimize.py`
+asserts that on the generated text and on the builder's signature.
+
+The candidate summaries, their rollouts and their scores are not shipped: they are
+artifacts of one model against one cohort, and re-scoring a candidate needs only the
+frozen PRE rollouts above plus the environment.
 
 ## `causal_annotation/` — manual labels (12 trajectories)
 
 | file | contents |
 |---|---|
-| `causal_labels_corrected_v2.json` | **current.** Defects keyed by trajectory, each with `compaction`, `mechanism`, `effect`, `evidence`. Metadata keys start with `_`. |
-| `causal_labels_corrected_v1.json`, `causal_labels.json` | superseded, kept for audit. |
+| `causal_labels.json` | defects keyed by trajectory, each with `compaction`, `mechanism`, `effect`, `evidence`. Metadata keys start with `_`. |
 | `cohort.json` | the annotated trajectory cohort and its matched failure/control pairing. |
-| `protocol_v1_summary_corrected.json` | supersedes `protocol_v1_summary.json`, preserving the original's byte hashes. |
-| `w4096_consolidated_summary_v2.json` | consolidated W4096 findings. |
-| `enrichment_labels.json`, `protocol_4096_v2.json`, `metadata.json` | protocol records. |
+| `protocol_summary.json` | the annotation protocol and the byte hashes of what was annotated. |
+| `w4096_consolidated_summary.json` | consolidated W4096 findings. |
+| `enrichment_labels.json`, `protocol_4096.json`, `metadata.json` | protocol records. |
 
-Why v1 was corrected: the original annotation misread the compaction arithmetic
-(`preserve_last_k_turns = 1` means compaction 2 absorbs steps 1..15 but retains
-step 16 raw), which misattributed defects. v2 additionally splits one entry whose
-`compaction` field held the string `"2-3 (steps 17, 22)"` into two integer
-records, after inspection confirmed two independent defect roots. All 11 defects
-now carry an integer compaction index and resolve to a scored boundary.
+The `_note` and `_correction` keys inside these files are the annotators' own
+provenance records, and they name intermediate annotation files that are not shipped.
+They are left exactly as written rather than tidied, since rewriting a provenance
+record to match a smaller release would make it useless as one.
+
+A defect's `compaction` index is read with the compaction arithmetic the collector
+uses: `preserve_last_k_turns = 1` means compaction 2 absorbs steps 1..15 but retains
+step 16 raw. Attributing a defect to the boundary that produced it depends on that,
+so all 11 defects carry an integer compaction index and each resolves to a scored
+boundary.
 
 ## Not carried over
 

@@ -252,8 +252,8 @@ def step_flags_live(step, hist, seen, field="exact_signature") -> tuple[bool, bo
 # lowered by trading an error for a refetch.
 #
 # Both live here on purpose: mixing them up silently changes what a number
-# means. Frozen data records both -- execution_regression_burden_v1 uses h,
-# traindev_burden_scan_v1 and verifier_prompt_optimization_v1 use G/Q.
+# means. The frozen tables in data/burden_scan record both, h under its own
+# columns and the union burden as G/Q.
 # ----------------------------------------------------------------------
 K_FIXED = 5
 

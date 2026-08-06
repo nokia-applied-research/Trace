@@ -1,0 +1,15 @@
+{
+ "global_rules": "Carry only what the immediate next call needs plus durable env facts (sources of truth, API corrections). After a list is processed into a working set, retain the working set, not the source list. After an API call returns, retain its corrected parameter names and response keys plus whatever from the response the next call will reuse; drop the rest. Drop a credential once the call that needed it has been made.",
+ "sections": {
+  "goal": "The supervisor's task in one or two sentences. Quote any literal string the user requires verbatim. State the answer-format constraint (entity or number) and the terminal `apis.supervisor.complete_task(answer=<value>)` step.",
+  "constraints_preferences": "Sources of truth (kept verbatim): phone contacts for relationships; supervisor app for credentials and personal info; JWTs via `<app>.login()` passed explicitly as `access_token`. Plus literal task strings. Plus empirically-discovered API corrections (working parameter names, response keys, error codes).",
+  "progress": "Done = the per-call result in shorthand (an ID, a token, a count, a classification). In Progress = the single immediate next action. Blocked = only environment-level blockers.",
+  "done": "",
+  "in_progress": "",
+  "blocked": "",
+  "key_decisions": "Each line: 'Decision: one-clause rationale.' Only the choice that determines the next-call shape (which app/API, which filter, which interpretation of 'this year').",
+  "next_steps": "Numbered list. Each step names the exact call with its working parameter names and the values to pass. The final step is the terminal call.",
+  "critical_context": "Minimum viable state for the next call: unexpired access token for the target app; exact identifiers needed (IDs, paths, emails, descriptions); API corrections relevant to the next call; per-entity classifications only if the next call iterates them."
+ },
+ "closing_rules": "Do not carry more than the next call needs. Drop a token after the call that used it. Drop a classification table once the loop that consumed it has run. State a fact once and reference from the others."
+}

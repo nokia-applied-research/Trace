@@ -1,7 +1,7 @@
 # Full traindev burden scan — plot-ready tables
 
 Every number here comes from the frozen 590-boundary / 4640-rollout collection in
-`../traindev_rollouts_full_v1/`. Nothing was resampled and the verifier is
+`../traindev_rollouts/`. Nothing was resampled and the verifier is
 imported unchanged: `blocked` is AppWorld's own error contract, `refetch` is
 `s_i_exact in H_b union delta_<i`, and `union` counts a step once even when it is
 both.
@@ -67,6 +67,5 @@ PRE and POST counts per refined blocked class, with the difference and the ratio
   `{pre,post}_mean_valid_actions` or `task_completed_frac` alongside any burden
   comparison, or an early-stopping difference will read as a burden difference.
 * `outcome_label` comes from the recorded trajectory outcome. It is descriptive
-  here; a paired analysis over the matched cohort found no detectable link
-  between burden and trajectory outcome (`../execution_regression_burden_v1/
-  paired_analysis.json`).
+  here: a paired analysis over the matched cohort found no detectable link
+  between burden and trajectory outcome, so do not read it as an outcome label.

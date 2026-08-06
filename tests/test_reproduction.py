@@ -20,7 +20,7 @@ from trace_cc import core, scan  # noqa: E402
 from trace_cc.collect import checks  # noqa: E402
 
 DATA = ROOT / "data"
-FROZEN_SCAN = DATA / "traindev_burden_scan_v1"
+FROZEN_SCAN = DATA / "burden_scan"
 CSVS = ["boundary_wide.csv", "boundary_long.csv", "step_level.csv",
         "curves.csv", "marginal.csv", "error_subtypes.csv"]
 
@@ -80,7 +80,7 @@ def test_collection_checks_pass_on_frozen_data():
 def test_historical_sets_export_matches_recorded_hashes():
     hist = core.read_jsonl(DATA / "historical_action_sets.jsonl")
     bounds = {b["boundary_id"]: b for b in
-              core.read_jsonl(DATA / "traindev_rollouts_full_v1" / "boundaries.jsonl")}
+              core.read_jsonl(DATA / "traindev_rollouts" / "boundaries.jsonl")}
     assert len(hist) == len(bounds) == 590
     for h in hist:
         want = bounds[h["boundary_id"]]["historical_action_set_hash"]

@@ -1,4 +1,4 @@
-# Multi-step rollout replay verifier v1
+# Multi-step rollout replay pilot
 
 ## The one question
 
@@ -57,15 +57,17 @@ not resampled separately.
 
 ## Reproduce
 
+Scoring and admissibility run off the frozen files here, with no environment and no
+model:
+
 ```bash
-cd /workspace/trace-v2/motivation && source ollama_env.sh
-P=/workspace/acon/.venv/bin/python
-$P scripts/rollout_replay_verifier.py boundaries
-$P scripts/rollout_replay_verifier.py run --workers 8      # resumable
-$P scripts/rollout_replay_verifier.py score
-$P scripts/rollout_replay_verifier.py sanity --limit 10
-$P scripts/rollout_replay_verifier.py analyze
+python -m trace_cc.collect.checks --data data --collection rollout_replay_pilot
 ```
+
+Re-collecting the rollouts themselves needs AppWorld and a served model; the stages
+(build boundaries, run, score, sanity, analyze) and the adapter contract are in
+`docs/COLLECTION.md`. `config.json` here records the exact settings this collection
+was run with.
 
 ## Reading the result honestly
 

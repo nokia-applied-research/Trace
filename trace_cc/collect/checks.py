@@ -42,7 +42,7 @@ def _load(data_dir, collection):
     return bounds, rolls, hist
 
 
-def run(data_dir="data", collection="traindev_rollouts_full_v1",
+def run(data_dir="data", collection="traindev_rollouts",
         trajectories=None) -> dict:
     bounds, rolls, hist = _load(data_dir, collection)
     by: dict[str, dict[str, list]] = {}
@@ -189,7 +189,7 @@ def run(data_dir="data", collection="traindev_rollouts_full_v1",
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data")
-    ap.add_argument("--collection", default="traindev_rollouts_full_v1")
+    ap.add_argument("--collection", default="traindev_rollouts")
     ap.add_argument("--trajectories", default=None,
                     help="original <cell>/trajectories dir, enables the "
                          "teacher-forcing check")

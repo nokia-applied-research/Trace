@@ -12,7 +12,7 @@ rather than silently changing a score later.
 
     python tools/export_historical_sets.py \
         --trajectories /path/to/trajectories/<model>/<split>/_ext \
-        --boundaries data/traindev_rollouts_full_v1/boundaries.jsonl \
+        --boundaries data/traindev_rollouts/boundaries.jsonl \
         --out data/historical_action_sets.jsonl
 
 This script is NOT needed to use the project; ``data/`` already ships the

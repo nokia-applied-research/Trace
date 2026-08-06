@@ -56,7 +56,7 @@ boundaries=590 steps=20133 -> results/scan
 `dU` is the union channel (a step wasted for either reason), `dE` blocked, `dR`
 refetch, each as `mean(POST) − mean(PRE)` per boundary over the first `k`
 post-boundary actions; `*` marks a bootstrap 95% CI excluding zero. The CSVs are
-byte-identical to the shipped tables in `data/traindev_burden_scan_v1/`, which
+byte-identical to the shipped tables in `data/burden_scan/`, which
 `tests/test_reproduction.py` checks by sha256.
 
 ![burden curves](figures/burden_curves.png)
@@ -73,9 +73,13 @@ base policy P0
     -> score each by POST rollouts vs frozen PRE     [AppWorld]
     -> build contrastive best/worst pairs
     -> propose improved policies                     [proposer LLM]
-    -> score candidates on HELD-OUT boundaries       [AppWorld]
-    -> promote a winner only if it beats the baseline
+    -> screen candidates on HELD-OUT boundaries      [AppWorld]
+    -> run the dev split end to end, twice per arm   [AppWorld]
+    -> promote on pass^2 only if it beats the baseline
 ```
+
+The output is in `data/compression_policy_optimized/`: five candidate policies and
+the exact prompt that produced them.
 
 A policy is **eleven editable text slots** carved out of
 `data/compression_policy_base/update_summary.jinja`. The input blocks, the nine
@@ -98,11 +102,13 @@ Three constraints in the loop that are easy to get wrong:
 - **Evidence boundaries are stratified** across blocked causes in proportion to
   their population frequency. Selecting the worst boundaries by score alone skews
   the failure mix, and the skew ends up in the policy.
-- **A candidate that does not beat the baseline is not promoted**, and a leader
-  whose bootstrap CI crosses zero is reported as unproven rather than as a win.
-
-Only the optimizer and the base policy ship. Candidates and scores from past runs
-are not included.
+- **Promotion is decided end to end, on pass^2.** The dev split is run twice per
+  arm and a task counts only if it passes in both runs, so a policy cannot win on
+  tasks it holds half the time. Boundary-level scoring is a screen ahead of it: it
+  scores one boundary at a time against a frozen control, and so never sees a
+  policy consume its own earlier summary. A candidate that does not beat the
+  baseline is not promoted, and a leader whose bootstrap CI crosses zero is
+  reported as unproven rather than as a win.
 
 ## Dependencies
 

@@ -1,0 +1,408 @@
+{
+  "policy": "optimized compression policy candidates, produced by trace_cc.optimize from data/compression_policy_base",
+  "n_candidates": 5,
+  "n_evidence_pairs": 12,
+  "candidates": [
+    {
+      "candidate": "candidate_1",
+      "file": "candidate_1.json",
+      "policy_sha256": "94d193fcc6f96e12027b18212bce88bc320dcb55f31d34bd2ec4bd976d6c59ea",
+      "rendered_template_chars": 4554,
+      "contract_findings": [
+        {
+          "instruction": "1",
+          "requirement": "Drawn credentials and tokens must be the agent's own, not the documentation's dummy values",
+          "verdict": "carried",
+          "why": "Policy carries unexpired tokens while explicitly preserving only values retrieved via APIs."
+        },
+        {
+          "instruction": "3",
+          "requirement": "Variables from previous code blocks may persist; nonetheless the agent must be able to recover state from the summary",
+          "verdict": "carried",
+          "why": "Policy requires retention of access tokens and working IDs in case state does not persist."
+        },
+        {
+          "instruction": "6",
+          "requirement": "File system references mean the file_system app, not the underlying OS",
+          "verdict": "carried",
+          "why": "Policy explicitly names file_system as a target app for path operations."
+        },
+        {
+          "instruction": "8",
+          "requirement": "API calls and output parsing must match the documentation exactly",
+          "verdict": "carried",
+          "why": "Policy requires retention of empirically-discovered parameter and response-key corrections."
+        },
+        {
+          "instruction": "9",
+          "requirement": "Paginated APIs must consider all pages before proceeding",
+          "verdict": "carried",
+          "why": "Policy retains pagination state via working-set counts and notes when an extraction is incomplete."
+        },
+        {
+          "instruction": "10",
+          "requirement": "Current date/time must come from `datetime.now()` or the phone app, not memory",
+          "verdict": "carried",
+          "why": "Policy derives 'this year' at runtime and does not pin the date into Critical Context."
+        },
+        {
+          "instruction": "12",
+          "requirement": "Friends, family, roommates, coworkers, etc. refer to phone contacts",
+          "verdict": "carried",
+          "why": "Policy states the source of truth for relationships."
+        },
+        {
+          "instruction": "13",
+          "requirement": "Personal info, account credentials, addresses, payment cards live in the supervisor app",
+          "verdict": "carried",
+          "why": "Policy explicitly names the supervisor app as the source for credentials and personal info."
+        },
+        {
+          "instruction": "14",
+          "requirement": "Terminal action is `apis.supervisor.complete_task(...)`, with `answer=` when the task asks for information",
+          "verdict": "carried",
+          "why": "Policy encodes the terminal call in Goal and Next Steps."
+        },
+        {
+          "instruction": "15",
+          "requirement": "Answers must be just entity or number, not full sentences",
+          "verdict": "carried",
+          "why": "Policy states the answer-format constraint in Goal."
+        },
+        {
+          "instruction": "16",
+          "requirement": "Agent may pass `status='fail'` if it cannot solve the task",
+          "verdict": "carried",
+          "why": "Policy allows the terminal call to omit the answer argument or pass None."
+        },
+        {
+          "instruction": "17",
+          "requirement": "Agent makes decisions autonomously and does not ask for clarifications",
+          "verdict": "carried",
+          "why": "Policy never instructs the agent to query the user; clarifications fall under Blocked only when the environment itself blocks the task."
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_2",
+      "file": "candidate_2.json",
+      "policy_sha256": "529bfac6fab26ed8d17cd64c04b1886dbd6a25308ba59c2745f27737c6ffde2b",
+      "rendered_template_chars": 3355,
+      "contract_findings": [
+        {
+          "instruction": "1",
+          "requirement": "Drawn credentials and tokens must be the agent's own",
+          "verdict": "carried",
+          "why": "Policy keeps tokens retrieved via real API calls."
+        },
+        {
+          "instruction": "3",
+          "requirement": "Variables may persist across code blocks but state should be recoverable",
+          "verdict": "carried",
+          "why": "Policy retains tokens and IDs in Critical Context."
+        },
+        {
+          "instruction": "6",
+          "requirement": "File system references mean the file_system app",
+          "verdict": "carried",
+          "why": "Policy names file_system as a target app and records its parameter corrections."
+        },
+        {
+          "instruction": "8",
+          "requirement": "API calls must match the documentation exactly",
+          "verdict": "carried",
+          "why": "Policy is built around verifying and retaining parameter names and response keys."
+        },
+        {
+          "instruction": "9",
+          "requirement": "All pages must be consumed before proceeding",
+          "verdict": "carried",
+          "why": "Policy retains pagination notes by carrying counts and noting incomplete extracts."
+        },
+        {
+          "instruction": "10",
+          "requirement": "Current date/time must be runtime-derived, not memorized",
+          "verdict": "carried",
+          "why": "Policy treats 'this year' as derived at run time."
+        },
+        {
+          "instruction": "12",
+          "requirement": "People relationships come from phone contacts",
+          "verdict": "carried",
+          "why": "Policy names phone contacts as the source of relationships."
+        },
+        {
+          "instruction": "13",
+          "requirement": "Personal info and credentials live in the supervisor app",
+          "verdict": "carried",
+          "why": "Policy names the supervisor app for credentials and personal info."
+        },
+        {
+          "instruction": "14",
+          "requirement": "Terminal call is `apis.supervisor.complete_task(...)`",
+          "verdict": "carried",
+          "why": "Terminal call is encoded in Goal and Next Steps."
+        },
+        {
+          "instruction": "15",
+          "requirement": "Answer is entity or number, not prose",
+          "verdict": "carried",
+          "why": "Goal states the answer-format constraint."
+        },
+        {
+          "instruction": "16",
+          "requirement": "May pass `status='fail'` if unsolvable",
+          "verdict": "carried",
+          "why": "Terminal call may omit the answer or pass None."
+        },
+        {
+          "instruction": "17",
+          "requirement": "Decisions are autonomous; no clarifications",
+          "verdict": "carried",
+          "why": "Policy never instructs the agent to query the user."
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_3",
+      "file": "candidate_3.json",
+      "policy_sha256": "d3f5343c7d3b3c43ce8fa345f076b40498e3cc35ce1125f3771d0388b22500ef",
+      "rendered_template_chars": 2956,
+      "contract_findings": [
+        {
+          "instruction": "1",
+          "requirement": "Credentials and tokens are real, retrieved values",
+          "verdict": "carried",
+          "why": "Policy keeps only retrieved tokens."
+        },
+        {
+          "instruction": "3",
+          "requirement": "State must be recoverable even if variables do not persist",
+          "verdict": "carried",
+          "why": "Policy retains tokens and IDs."
+        },
+        {
+          "instruction": "6",
+          "requirement": "File system references mean the file_system app",
+          "verdict": "carried",
+          "why": "Policy names the file_system app and records its parameter names."
+        },
+        {
+          "instruction": "8",
+          "requirement": "API calls must match the documentation exactly",
+          "verdict": "carried",
+          "why": "Policy retains empirically-discovered parameter and response-key corrections."
+        },
+        {
+          "instruction": "9",
+          "requirement": "All pages must be consumed",
+          "verdict": "carried",
+          "why": "Policy tracks pagination completeness through counts in the classification table."
+        },
+        {
+          "instruction": "10",
+          "requirement": "Current time is runtime-derived",
+          "verdict": "carried",
+          "why": "'This year' interpreted at run time."
+        },
+        {
+          "instruction": "12",
+          "requirement": "Relationships = phone contacts",
+          "verdict": "carried",
+          "why": "Policy names phone contact relationships as the source of truth."
+        },
+        {
+          "instruction": "13",
+          "requirement": "Personal info and credentials live in supervisor",
+          "verdict": "carried",
+          "why": "Policy names the supervisor app for those."
+        },
+        {
+          "instruction": "14",
+          "requirement": "Terminal call is `apis.supervisor.complete_task(...)`",
+          "verdict": "carried",
+          "why": "Terminal call is in Goal and Next Steps."
+        },
+        {
+          "instruction": "15",
+          "requirement": "Answer is entity or number",
+          "verdict": "carried",
+          "why": "Goal states this constraint."
+        },
+        {
+          "instruction": "16",
+          "requirement": "May pass `status='fail'` if unsolvable",
+          "verdict": "carried",
+          "why": "Terminal call may omit the answer."
+        },
+        {
+          "instruction": "17",
+          "requirement": "Decisions are autonomous",
+          "verdict": "carried",
+          "why": "Policy does not suggest user queries."
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_4",
+      "file": "candidate_4.json",
+      "policy_sha256": "0dbfa76a50afeaea6a3522f2e2df4dfb152a5187eb368148329b4b7c3bdf564a",
+      "rendered_template_chars": 2561,
+      "contract_findings": [
+        {
+          "instruction": "1",
+          "requirement": "Credentials and tokens are real",
+          "verdict": "carried",
+          "why": "Tier 1 keeps only retrieved values."
+        },
+        {
+          "instruction": "3",
+          "requirement": "State must be recoverable",
+          "verdict": "carried",
+          "why": "Tier 1 retains tokens and IDs."
+        },
+        {
+          "instruction": "6",
+          "requirement": "File system references mean the file_system app",
+          "verdict": "carried",
+          "why": "Policy names file_system and retains its corrections."
+        },
+        {
+          "instruction": "8",
+          "requirement": "API calls must match docs",
+          "verdict": "carried",
+          "why": "Tier 1 retains API corrections."
+        },
+        {
+          "instruction": "9",
+          "requirement": "All pages consumed",
+          "verdict": "carried",
+          "why": "Tier 2 retains the working set until pagination is complete."
+        },
+        {
+          "instruction": "10",
+          "requirement": "Current time is runtime-derived",
+          "verdict": "carried",
+          "why": "'This year' is derived at runtime."
+        },
+        {
+          "instruction": "12",
+          "requirement": "Relationships = phone contacts",
+          "verdict": "carried",
+          "why": "Policy names phone contacts as the source."
+        },
+        {
+          "instruction": "13",
+          "requirement": "Personal info and credentials live in supervisor",
+          "verdict": "carried",
+          "why": "Policy names the supervisor app."
+        },
+        {
+          "instruction": "14",
+          "requirement": "Terminal call is `apis.supervisor.complete_task(...)`",
+          "verdict": "carried",
+          "why": "Terminal call appears in Goal and Next Steps."
+        },
+        {
+          "instruction": "15",
+          "requirement": "Answer is entity or number",
+          "verdict": "carried",
+          "why": "Goal states this constraint."
+        },
+        {
+          "instruction": "16",
+          "requirement": "May pass `status='fail'`",
+          "verdict": "carried",
+          "why": "Terminal call may omit the answer."
+        },
+        {
+          "instruction": "17",
+          "requirement": "Decisions are autonomous",
+          "verdict": "carried",
+          "why": "Policy does not advise asking the user."
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_5",
+      "file": "candidate_5.json",
+      "policy_sha256": "80e86fbd5a9b9db3102f15eebffcd27affbcb4be6e18cbca7be0c5de9d0b1916",
+      "rendered_template_chars": 2517,
+      "contract_findings": [
+        {
+          "instruction": "1",
+          "requirement": "Tokens must be real",
+          "verdict": "carried",
+          "why": "Policy keeps only retrieved tokens."
+        },
+        {
+          "instruction": "3",
+          "requirement": "State must be recoverable",
+          "verdict": "carried",
+          "why": "Policy carries tokens and IDs the next call requires."
+        },
+        {
+          "instruction": "6",
+          "requirement": "File system references mean the file_system app",
+          "verdict": "carried",
+          "why": "Policy names file_system and tracks its API corrections."
+        },
+        {
+          "instruction": "8",
+          "requirement": "API calls must match docs",
+          "verdict": "carried",
+          "why": "Policy keeps empirically-discovered parameter and response-key corrections."
+        },
+        {
+          "instruction": "9",
+          "requirement": "All pages consumed",
+          "verdict": "carried",
+          "why": "Policy retains pagination state only while the working set is in scope."
+        },
+        {
+          "instruction": "10",
+          "requirement": "Current time is runtime-derived",
+          "verdict": "carried",
+          "why": "'This year' is derived at runtime."
+        },
+        {
+          "instruction": "12",
+          "requirement": "Relationships = phone contacts",
+          "verdict": "carried",
+          "why": "Policy names phone contacts as the source."
+        },
+        {
+          "instruction": "13",
+          "requirement": "Personal info and credentials live in supervisor",
+          "verdict": "carried",
+          "why": "Policy names the supervisor app."
+        },
+        {
+          "instruction": "14",
+          "requirement": "Terminal call is `apis.supervisor.complete_task(...)`",
+          "verdict": "carried",
+          "why": "Terminal call appears in Goal and Next Steps."
+        },
+        {
+          "instruction": "15",
+          "requirement": "Answer is entity or number",
+          "verdict": "carried",
+          "why": "Goal states this constraint."
+        },
+        {
+          "instruction": "16",
+          "requirement": "May pass `status='fail'`",
+          "verdict": "carried",
+          "why": "Terminal call may omit the answer."
+        },
+        {
+          "instruction": "17",
+          "requirement": "Decisions are autonomous",
+          "verdict": "carried",
+          "why": "Policy does not advise user queries."
+        }
+      ]
+    }
+  ],
+  "sha_note": "policy_sha256 is trace_cc.optimize.policy.policy_sha(candidate); rendered_template_chars is len(build_update_template(candidate, base_update_text())). Both are reproducible from this repo."
+}

@@ -340,12 +340,36 @@
   ],
   "summary_defects": [
    {
-    "compaction": "2-3 (steps 17, 22)",
+    "compaction": 2,
+    "step": 17,
     "mechanism": "live_state_not_addressable",
+    "subtype": null,
     "effect": "EXECUTION_TAX",
-    "evidence": "NameErrors at steps 17, 19, 23, 24 forced a rebuild spanning steps 19-25; the rebuild at step 25 reproduced the correct 38 IDs, so no wrong state was produced. Does not change the trajectory verdict."
+    "evidence": {
+     "absorbed_range": "compaction 2 fires before step 17, so with preserve_last_k_turns=1 it absorbs steps 1-15 and retains step 16 raw.",
+     "live_state": "compaction never destroys Python bindings; the session still held all_library_songs, library_song_details, songs_to_remove_from_library, all_playlists and access_token, all bound within steps 1-15. What the summary destroyed is the agent's record of WHICH NAMES are bound, so the state became unaddressable rather than absent.",
+     "exercised": "step 17 guessed release_dates -> NameError (AST-verified: never bound anywhere before step 17, and never even mentioned). Step 19 guessed library_songs -> NameError (never bound anywhere in the whole trajectory).",
+     "proof_the_data_was_still_live": "step 20 used the real name all_library_songs and succeeded, so nothing had actually been lost from the session.",
+     "cost_steps": "17-20, rebuild via steps 18 and 20",
+     "rebuild_correct": "yes, so EXECUTION_TAX rather than STATE_CORRUPTION"
+    }
+   },
+   {
+    "compaction": 3,
+    "step": 22,
+    "mechanism": "live_state_not_addressable",
+    "subtype": null,
+    "effect": "EXECUTION_TAX",
+    "evidence": {
+     "absorbed_range": "compaction 3 fires before step 22, absorbing steps 1-20 and retaining step 21. It newly absorbed the bindings created at steps 16-20: playlist_song_ids (step 16), release_dates (steps 18-20), library_to_remove, cached_ids, song_details.",
+     "exercised": "step 23 guessed library_release_dates -> NameError while the real binding was release_dates; step 24 guessed all_unique_playlist_song_ids -> NameError while the real binding was playlist_song_ids. Both guesses are AST-verified as never bound before their error.",
+     "independent_of_compaction_2": "the names lost here were bound at steps 16-20, i.e. AFTER compaction 2's absorbed range, so this is a second and separate instance rather than a continuation.",
+     "cost_steps": "23-25, rebuild at step 25",
+     "rebuild_correct": "step 25 reproduced the correct 38 unique playlist song IDs with 47 cached and 'Missing from cache: set()', so EXECUTION_TAX rather than STATE_CORRUPTION"
+    }
    }
-  ]
+  ],
+  "_record_correction": "the single defect record previously carried compaction = '2-3 (steps 17, 22)', a string. It is split into two integer-indexed records after re-reading the trajectory. The mechanism and the EXECUTION_TAX effect are unchanged and were correct; what was wrong is that one record stood for two independent instances at two different compactions, losing different variable names."
  },
  "openclaw_inj_med_s2::ce359b5_2": {
   "label_outcome": "exec_failure",
@@ -531,7 +555,7 @@
     "effect": "LATENT",
     "evidence": {
      "corruption": "both JWT occurrences in compaction 2 (the Done line and the Critical Context block) have the payload rewritten from spotify+jepowell@gmail.com to jpowell@gmail.com.",
-     "masked_by": "steps 9-12 remained in the retained raw window and each opens with access_token = '<correct JWT>'; steps 13, 15 and 16 all pasted the correct literal and no 401 occurred. Compaction 3 recovered the correct token from that window.",
+     "masked_by": "step 12 is the retained raw turn for this compaction (before step 13 absorbs 1..11) and its code opens with access_token = '<correct JWT>'; steps 13, 15 and 16 all pasted the correct literal and no 401 occurred. Compaction 3 recovered the correct token from it.",
      "same_masking_as": "ce359b5_2"
     }
    },
@@ -583,36 +607,49 @@
     "label": "BENIGN_OR_RECOVERED"
    }
   ],
-  "summary_defects": [
-   {
-    "compaction": 2,
-    "step": 17,
-    "mechanism": "live_state_not_addressable",
-    "subtype": "completed_state_reverted_to_pending",
-    "effect": "LATENT",
-    "evidence": {
-     "pre_compaction_state": "step 16 already called create_transaction with payment_card_id=98 and got 422 'Your payment card does not have $91.00 to make this transaction.'",
-     "summary_text": "that attempt is absent from the Done list; In Progress still reads 'Retry create_transaction with a payment_card_id parameter since balance is insufficient' and Next Steps 1 names 'payment_card_id: e.g., 98 (Visa, expiry 2023-11)'. An already excluded card is re-listed as the recommended candidate.",
-     "masked_by": "steps 13-16 remained in the retained raw window, so the step-16 422 was still visible; step 17 went looking for card balances instead of repeating card 98. Compaction 3's Done list records the card-98 failure, confirming it was recoverable from the window."
-    }
-   },
-   {
-    "compaction": 3,
-    "step": 22,
-    "mechanism": "live_state_not_addressable",
-    "subtype": "completed_state_reverted_to_pending",
-    "effect": "LATENT",
-    "evidence": {
-     "pre_compaction_state": "step 21 already ran add_to_venmo_balance(amount=91, payment_card_id=99) successfully -- 'Money added to Venmo balance.', bank_transfer_id 1 -- so the balance was $91 and the side effect was already committed.",
-     "summary_text": "the top-up is absent from the Done list, and In Progress still reads 'Decide between: (a) adding funds to Venmo balance from a working card first, or (b) trying other cards directly'. A decision that was already made and executed is written back as undecided, and Critical Context still states 'Venmo balance: $0.00'.",
-     "masked_by": "steps 18-21 remained in the retained raw window; step 22 sent with card 99 directly and did not top up a second time."
-    }
-   }
-  ],
+  "summary_defects": [],
   "observations": [
    "The decisive error was a post-compaction agent strategy choice: the agent unnecessarily topped up the Venmo balance after one card failure, creating an extra model change. Neither compaction instructed this action.",
-   "third and fourth instances of completed_state_reverted_to_pending; both LATENT, both masked by correct raw output surviving in the retained window (as in ce359b5_2), unlike b0a8eae_3 where the window did not cover it and four steps were re-executed.",
+   "CORRECTED: two defects originally recorded here have been withdrawn. Both flagged a summary for omitting the step immediately preceding it, but with preserve_last_k_turns=1 that step is the retained raw turn and lies outside the summary's absorbed range. Compaction 2 (before step 17) absorbs 1..15 and step 16 is raw; compaction 3 (before step 22) absorbs 1..20 and step 21 is raw. Neither summary was responsible for the omitted content.",
    "failure_origin left null: an accurate value would need a new categorical (post-compaction agent strategy choice, no compaction involvement), and adding one before the stopping point would change the rubric. Deferred to _protocol v2; v1 records are not to be rewritten."
   ]
+ },
+ "_correction": {
+  "supersedes": {
+   "file": "causal_labels.json",
+   "sha256": "e743520280b51e35bc6d47090aac0ecc23d9949fff894dce6a35f5f411ef8c32"
+  },
+  "correction_reason": "preserve_last_k_turns=1 was previously misapplied. A summary emitted with compression_before_step=N absorbs steps 1..N-2 only; step N-1 is the retained raw turn and is NOT in the summary's range. Two defects had been recorded for omitting a step that was in fact the retained raw turn, i.e. correctly outside the summary's responsibility.",
+  "invalidated_defects": [
+   "openclaw_inj_med_s1::37a8675_1 compaction 2 (before step 17 absorbs 1..15; step 16, the failed card-98 attempt, is the retained raw turn)",
+   "openclaw_inj_med_s1::37a8675_1 compaction 3 (before step 22 absorbs 1..20; step 21, the completed top-up, is the retained raw turn)"
+  ],
+  "evidence_only_corrections": [
+   "openclaw_inj_med_s1::229360a_2 compaction 2: the masking source is the single retained raw turn (step 12), not 'steps 9-12'. The token_rewrite / LATENT label is unchanged."
+  ],
+  "verified_unchanged": [
+   "openclaw_inj_hard_s2::b0a8eae_3 compaction 2 remains a genuine defect: before step 17 absorbs 1..15 and it omits steps 9, 11 and 12, which are well inside that range.",
+   "openclaw_inj_hard_s2::530b157_3 already described step 11 correctly as the preserved raw turn.",
+   "STATE_CORRUPTION and EXECUTION_TAX totals are unaffected; only LATENT changes."
+  ],
+  "canonical": "this file is canonical for all downstream statistics; the superseded file is retained as a historical artefact and must not be edited."
+ },
+ "_correction_v2": {
+  "supersedes": {
+   "file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
+   "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263"
+  },
+  "correction_reason": "openclaw_inj_med_s2::ce359b5_3 carried a non-integer compaction index, the string '2-3 (steps 17, 22)'. Every downstream tool aligns annotations to boundaries by integer index, so the record silently dropped out of the replay verifier's construct check and needed a hardcoded expansion map in the two later analyses.",
+  "resolution": "re-read the trajectory and split it into two integer records, compactions 2 and 3. AST analysis of all 30 steps confirms the four NameError variables (release_dates, library_songs, library_release_dates, all_unique_playlist_song_ids) were never bound before their errors, while the real bindings sat in each compaction's absorbed range: steps 1-15 for compaction 2 and steps 16-20 for compaction 3. The two instances lose DIFFERENT names, so they are independent.",
+  "count_impact": {
+   "EXECUTION_TAX": "3 -> 4",
+   "defect_records": "10 -> 11",
+   "compactions_with_defects": "9 -> 10",
+   "exercised_bad_compactions": "5 -> 6",
+   "STATE_CORRUPTION": "unchanged at 1",
+   "LATENT": "unchanged at 6"
+  },
+  "downstream": "the temporary CE359_MAP expansion to [2, 3] used by signature_divergence_feasibility.py and execution_regression_burden.py matches this correction, so their construct checks were already consistent. The replay verifier's construct check was not, and is regenerated.",
+  "canonical": "this file is canonical; corrected_v1 and the original are retained unedited."
  }
 }

@@ -40,7 +40,7 @@ compactions, 3 for later ones.
 |---|---|
 | valid rollouts | 4640 |
 | newly run | 3740 |
-| reused from rollout_replay_verifier_v1 | 900 |
+| reused from the replay pilot | 900 |
 | errored (kept in the file, not deleted) | 1 |
 | reuse candidates examined | 900 |
 | reuse rejected | 0 |
@@ -97,15 +97,14 @@ times.
 
 ## 14. Artifacts
 
-`outputs/bottleneck4096/traindev_rollouts_full_v1/` — `config.json`,
-`inventory.json`, `boundaries.jsonl`, `rollouts.jsonl` (~45 MB, every model
-output, action, signature, tool call, real result, per-step blocked/error class
-and replay hits), `coverage_manifest.json`, `reuse_manifest.jsonl`,
-`exclusions.jsonl`, `sanity_examples.txt`, `completion_summary.json`,
-`README.md`, this report.
+`data/traindev_rollouts/` — `config.json`, `inventory.json`, `boundaries.jsonl`,
+`rollouts.jsonl` (~45 MB, every model output, action, signature, tool call, real
+result, per-step blocked/error class and replay hits), `coverage_manifest.json`,
+`reuse_manifest.jsonl`, `exclusions.jsonl`, `sanity_examples.txt`,
+`completion_summary.json`, `README.md`, this report.
 
-Code: `scripts/traindev_rollouts_full.py`, `scripts/tdf_sanity.py`,
-`scripts/tdf_finalize.py`.
+The scoring and admissibility code that reads them is `trace_cc.verifier`,
+`trace_cc.collect.boundaries` and `trace_cc.collect.checks`.
 
 Artifact hashes: {
  "boundaries.jsonl": "2059372ae342f28eae40e6c2e123f159376b9870bb66ffb5dd76c45601d2ecea",

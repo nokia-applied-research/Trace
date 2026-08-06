@@ -15,7 +15,7 @@ adapter interface, but prompt assembly and tool-call formatting differ between
 harnesses.
 
 Therefore: rollouts you collect form a **new cohort**. Do not merge them into
-`traindev_rollouts_full_v1` and treat the union as one sample — the two would
+`traindev_rollouts` and treat the union as one sample — the two would
 differ in prompt scaffolding as well as in whatever you meant to vary, and the
 comparison would confound them.
 
@@ -59,7 +59,7 @@ Verify against the shipped cohort before trusting your loader — all four ident
 hashes must match for all 590 boundaries:
 
 ```python
-rep = B.verify_against("data/traindev_rollouts_full_v1/boundaries.jsonl", load)
+rep = B.verify_against("data/traindev_rollouts/boundaries.jsonl", load)
 assert rep["ok"], rep["mismatches"][:5]
 ```
 

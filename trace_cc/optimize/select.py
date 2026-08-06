@@ -6,9 +6,16 @@ boundaries by score alone skews the failure mix -- in one run to 60%
 policy, so slots are allocated across blocked causes by population frequency
 instead. It reads no outcome label, no manual causal label and no task category.
 
-``dev_selection`` picks the winner on held-out boundaries by mean paired quality
-improvement over the baseline. A candidate that does not beat the baseline is not
-promoted, and a leader whose bootstrap CI crosses zero is reported as unproven.
+``dev_selection`` ranks candidates on held-out boundaries by mean paired quality
+improvement over the baseline. It is a cheap screen, not the promotion gate: it
+scores summaries one boundary at a time against a frozen PRE control, so it cannot
+see what a policy costs over a whole trajectory, where its own summaries are the
+input to its next compaction.
+
+``dev_selection_e2e`` is the promotion gate. It runs the dev split end to end twice
+per arm and scores ``pass^2``: a task counts only if it passes in BOTH runs. A
+candidate that does not beat the baseline is not promoted, and a leader whose
+bootstrap CI crosses zero is reported as unproven.
 """
 from __future__ import annotations
 
@@ -149,8 +156,112 @@ def stratified_select(rows, rates, n_select=12) -> dict:
             "boundaries": chosen}
 
 
+#: Runs per arm in the end-to-end gate. Two is the minimum that separates a policy
+#: that passes a task from one that happens to pass it: at one run per arm a
+#: candidate can lead on tasks it only holds half the time.
+E2E_RUNS = 2
+
+
+def dev_selection_e2e(runs, *, n_runs=E2E_RUNS) -> dict:
+    """Promotion gate: pass^2 on the dev split, run end to end per arm.
+
+    ``runs`` is one record per (arm, run_index, task) with ``arm``, ``run_index``
+    and ``passed``, plus ``task_id``. The arm named ``baseline`` is the control.
+
+    A task counts as passed for an arm only if it passed in EVERY one of the
+    ``n_runs`` runs -- pass^k, not pass@k. Compression failures are often
+    intermittent: a summary that drops an id makes the agent refetch it and it may
+    still recover, so the same policy passes a task in one run and fails it in the
+    next. Rewarding the union of runs would promote exactly that policy; requiring
+    the intersection asks for the task to be passed reliably.
+
+    Scored paired on the tasks all arms share, so an arm cannot lead by having been
+    run on an easier subset. Since the paired differences live in {-1, 0, +1}, the
+    exact sign test on them is McNemar's exact test.
+    """
+    by: dict[str, dict[str, dict[int, bool]]] = {}
+    for r in runs:
+        (by.setdefault(r["arm"], {})
+           .setdefault(r["task_id"], {})[int(r["run_index"])]) = bool(r["passed"])
+    if "baseline" not in by:
+        raise ValueError("no 'baseline' arm in dev e2e runs")
+
+    # A task missing a run would silently score as a pass^k failure, which reads as
+    # a regression rather than as missing data.
+    solid: dict[str, dict[str, bool]] = {}
+    flaky: dict[str, int] = {}
+    per_run_rate: dict[str, float] = {}
+    for arm, tasks in by.items():
+        for tid, got in tasks.items():
+            if len(got) != n_runs:
+                raise ValueError(
+                    f"arm {arm!r} task {tid!r} has {len(got)} runs, expected "
+                    f"{n_runs} (run_index {sorted(got)})")
+        solid[arm] = {tid: all(got.values()) for tid, got in tasks.items()}
+        flaky[arm] = sum(1 for got in tasks.values()
+                         if any(got.values()) and not all(got.values()))
+        n_obs = sum(len(got) for got in tasks.values())
+        per_run_rate[arm] = (sum(sum(got.values()) for got in tasks.values())
+                             / n_obs) if n_obs else 0.0
+
+    base = solid["baseline"]
+    res = {}
+    for a in sorted(k for k in solid if k != "baseline"):
+        cand = solid[a]
+        shared = sorted(tid for tid in base if tid in cand)
+        if not shared:
+            continue
+        diffs = [int(cand[t]) - int(base[t]) for t in shared]
+        res[a] = {
+            "n_tasks": len(shared),
+            "pass_pow_k": sum(cand[t] for t in shared) / len(shared),
+            "baseline_pass_pow_k": sum(base[t] for t in shared) / len(shared),
+            "mean_paired_improvement": sum(diffs) / len(diffs),
+            "bootstrap_ci95_mean": stats.paired_boot_ci(diffs),
+            "mcnemar_exact": stats.exact_sign_test(diffs),
+            "gained": sum(1 for d in diffs if d > 0),
+            "unchanged": sum(1 for d in diffs if d == 0),
+            "lost": sum(1 for d in diffs if d < 0),
+            "mean_per_run_pass_rate": per_run_rate[a],
+            "n_flaky_tasks": flaky[a],
+        }
+
+    ranked = sorted(res, key=lambda a: (-res[a]["mean_paired_improvement"],
+                                        res[a]["lost"], a))
+    best = ranked[0] if ranked else None
+    improved = best is not None and res[best]["mean_paired_improvement"] > 0
+    ci_clears_zero = bool(improved and res[best]["bootstrap_ci95_mean"][0] > 0)
+
+    return {
+        "_note": f"promotion metric is pass^{n_runs} on the held-out dev split, run "
+                 "end to end: a task counts only if it passes in every run. Paired "
+                 "over the tasks all arms share.",
+        "primary_metric": f"pass^{n_runs}",
+        "n_runs_per_arm": n_runs,
+        "baseline_pass_pow_k": sum(base.values()) / len(base) if base else 0.0,
+        "baseline_mean_per_run_pass_rate": per_run_rate["baseline"],
+        "baseline_n_flaky_tasks": flaky["baseline"],
+        "per_template": res, "ranked": ranked,
+        "winner": best if improved else None,
+        "winner_ci_excludes_zero": ci_clears_zero,
+        "verdict": (
+            f"NO VERIFIABLE IMPROVEMENT: no candidate passes more dev tasks than "
+            f"the baseline in all {n_runs} runs. The least-bad candidate is NOT "
+            "promoted."
+            if not improved else
+            f"{best} has the highest pass^{n_runs}, and its bootstrap CI excludes "
+            "zero." if ci_clears_zero else
+            f"{best} has the highest pass^{n_runs}, but its bootstrap CI CROSSES "
+            "ZERO. Treat as unproven: do not promote on a sub-metric."),
+    }
+
+
 def dev_selection(scores) -> dict:
-    """Rank candidates on held-out boundaries; refuse to promote a non-winner.
+    """Screen candidates on held-out boundaries; refuse to rank a non-winner first.
+
+    A cheap pre-filter for ``dev_selection_e2e``, which is the promotion gate: this
+    scores each boundary against a frozen PRE control independently, so it never
+    sees a policy consume its own earlier summary.
 
     ``scores`` is one record per (arm, boundary) with ``arm``, ``boundary_id``,
     ``quality``, ``mean_post_union_burden``, ``delta_blocked``,
@@ -203,8 +314,9 @@ def dev_selection(scores) -> dict:
     ci_clears_zero = bool(improved and res[best]["bootstrap_ci95_mean"][0] > 0)
 
     return {
-        "_note": "primary selection metric is mean paired quality improvement over "
-                 "the held-out dev boundaries. No AUROC, no trajectory outcome.",
+        "_note": "boundary-level screen: mean paired quality improvement over the "
+                 "held-out dev boundaries. No AUROC. Promotion is decided by "
+                 "dev_selection_e2e, not here.",
         "primary_metric": "mean_paired_improvement",
         "baseline_mean_quality":
             sum(base[b]["quality"] for b in base) / len(base),
@@ -214,11 +326,12 @@ def dev_selection(scores) -> dict:
         "winner": best if improved else None,
         "winner_ci_excludes_zero": ci_clears_zero,
         "verdict": (
-            "NO VERIFIABLE IMPROVEMENT: every candidate has mean paired "
-            "improvement <= 0. The least-bad candidate is NOT promoted."
+            "NO CANDIDATE CLEARS THE SCREEN: every candidate has mean paired "
+            "improvement <= 0. Do not send the least-bad one to the e2e gate."
             if not improved else
-            f"{best} has the highest mean paired improvement, and its bootstrap CI "
-            "excludes zero." if ci_clears_zero else
-            f"{best} has the highest mean paired improvement, but its bootstrap CI "
-            "CROSSES ZERO. Treat as unproven: do not promote on a sub-metric."),
+            f"{best} leads the screen, and its bootstrap CI excludes zero. "
+            f"Promotion still requires pass^{E2E_RUNS} on the e2e gate."
+            if ci_clears_zero else
+            f"{best} leads the screen, but its bootstrap CI CROSSES ZERO. Treat as "
+            "unproven; the e2e gate decides."),
     }

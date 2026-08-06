@@ -201,7 +201,7 @@ def test_dev_selection_refuses_to_promote_when_nothing_beats_baseline():
               + [_sc("c1", f"b{i}", -0.5) for i in range(4)])
     out = select.dev_selection(scores)
     assert out["winner"] is None
-    assert "NO VERIFIABLE IMPROVEMENT" in out["verdict"]
+    assert "NO CANDIDATE CLEARS THE SCREEN" in out["verdict"]
 
 
 def test_dev_selection_flags_a_winner_whose_ci_crosses_zero():
@@ -225,6 +225,89 @@ def test_dev_selection_promotes_a_consistent_winner():
 def test_dev_selection_requires_a_baseline_arm():
     try:
         select.dev_selection([_sc("c1", "b0", 1.0)])
+    except ValueError as e:
+        assert "baseline" in str(e)
+    else:
+        raise AssertionError("expected ValueError without a baseline arm")
+
+
+# ----------------------------------------------------------------------
+# end-to-end promotion gate: pass^2 on the dev split
+# ----------------------------------------------------------------------
+def _e2e(arm, per_task):
+    """per_task: {task_id: (passed_run0, passed_run1)}."""
+    return [{"arm": arm, "task_id": t, "run_index": i, "passed": p}
+            for t, ps in per_task.items() for i, p in enumerate(ps)]
+
+
+def test_pass_pow_2_requires_a_task_to_pass_in_both_runs():
+    out = select.dev_selection_e2e(
+        _e2e("baseline", {"t0": (1, 1), "t1": (0, 0), "t2": (0, 0), "t3": (0, 0)})
+        + _e2e("c1", {"t0": (1, 1), "t1": (1, 1), "t2": (1, 0), "t3": (0, 1)}))
+    c1 = out["per_template"]["c1"]
+    # t0, t1 pass twice; t2 and t3 pass once each and do not count
+    assert c1["pass_pow_k"] == 0.5
+    assert c1["mean_per_run_pass_rate"] == 0.75
+    assert c1["n_flaky_tasks"] == 2
+    assert c1["gained"] == 1 and c1["lost"] == 0
+
+
+def test_a_candidate_that_only_half_holds_its_wins_does_not_beat_baseline():
+    # c1 passes every task in exactly one of the two runs: pass@1 looks like the
+    # baseline's, pass^2 is zero.
+    runs = (_e2e("baseline", {f"t{i}": (1, 1) for i in range(4)})
+            + _e2e("c1", {f"t{i}": (1, 0) for i in range(4)}))
+    out = select.dev_selection_e2e(runs)
+    assert out["per_template"]["c1"]["pass_pow_k"] == 0.0
+    assert out["winner"] is None
+    assert "NO VERIFIABLE IMPROVEMENT" in out["verdict"]
+
+
+def test_e2e_gate_promotes_a_consistent_winner():
+    runs = (_e2e("baseline", {f"t{i}": (0, 0) for i in range(8)})
+            + _e2e("c1", {f"t{i}": (1, 1) for i in range(8)}))
+    out = select.dev_selection_e2e(runs)
+    assert out["winner"] == "c1" and out["winner_ci_excludes_zero"] is True
+    assert out["per_template"]["c1"]["mcnemar_exact"]["p_two_sided"] <= 0.01
+
+
+def test_e2e_gate_flags_a_winner_whose_ci_crosses_zero():
+    # gains three tasks and loses two: ahead on the mean, not separated from zero
+    runs = (_e2e("baseline", {"t0": (0, 0), "t1": (0, 0), "t2": (0, 0),
+                              "t3": (1, 1), "t4": (1, 1), "t5": (1, 1),
+                              "t6": (0, 0), "t7": (0, 0)})
+            + _e2e("c1", {"t0": (1, 1), "t1": (1, 1), "t2": (1, 1),
+                          "t3": (0, 0), "t4": (0, 0), "t5": (1, 1),
+                          "t6": (0, 0), "t7": (0, 0)}))
+    out = select.dev_selection_e2e(runs)
+    assert out["winner"] == "c1"
+    assert out["winner_ci_excludes_zero"] is False
+    assert "CROSSES ZERO" in out["verdict"]
+
+
+def test_e2e_gate_pairs_over_shared_tasks_only():
+    runs = (_e2e("baseline", {"t0": (1, 1), "t1": (0, 0)})
+            + _e2e("c1", {"t0": (1, 1), "t1": (1, 1), "t9": (1, 1)}))
+    out = select.dev_selection_e2e(runs)
+    # t9 is not in the baseline, so it cannot inflate the paired comparison
+    assert out["per_template"]["c1"]["n_tasks"] == 2
+    assert out["per_template"]["c1"]["mean_paired_improvement"] == 0.5
+
+
+def test_e2e_gate_rejects_a_task_with_a_missing_run():
+    runs = (_e2e("baseline", {"t0": (1, 1)})
+            + [{"arm": "c1", "task_id": "t0", "run_index": 0, "passed": True}])
+    try:
+        select.dev_selection_e2e(runs)
+    except ValueError as e:
+        assert "expected 2" in str(e)
+    else:
+        raise AssertionError("expected ValueError on a task with one run")
+
+
+def test_e2e_gate_requires_a_baseline_arm():
+    try:
+        select.dev_selection_e2e(_e2e("c1", {"t0": (1, 1)}))
     except ValueError as e:
         assert "baseline" in str(e)
     else:
@@ -290,9 +373,13 @@ def test_proposer_is_told_which_is_better_and_nothing_measured():
 def test_proposer_prompt_has_no_channel_for_measurements():
     """Not just absent by default -- there is no argument that could carry one."""
     import inspect
-    params = set(inspect.signature(loop.build_proposer_prompt).parameters)
-    assert params == {"current_policy", "pairs", "system_excerpt", "round_note"}, \
-        params
+    sig = inspect.signature(loop.build_proposer_prompt)
+    params = set(sig.parameters)
+    assert params == {"current_policy", "pairs", "system_excerpt", "round_note",
+                      "audit", "summary_size"}, params
+    # the two block switches are on/off only, so neither can smuggle a number in
+    for flag in ("audit", "summary_size"):
+        assert isinstance(sig.parameters[flag].default, bool)
 
 
 def test_parse_candidates_separates_valid_from_malformed():

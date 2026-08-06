@@ -1,0 +1,15 @@
+{
+ "global_rules": "Tier retention by what the next step needs. Tier 1 (always verbatim): unexpired access tokens, exact task literals (descriptions, amounts, paths), per-entity classifications in progress, empirically-discovered API corrections. Tier 2 (verbatim while in scope): working set of IDs to act on next; an in-flight paginated extraction. Tier 3 (drop after fold): raw API responses that have been summarized; an exploration scratchpad once it has been distilled. State a fact once. Never duplicate across sections.",
+ "sections": {
+  "goal": "The supervisor's task in one or two sentences. Quote any literal string the user requires verbatim. State the answer-format constraint (entity or number) and the terminal `apis.supervisor.complete_task(answer=<value>)` step.",
+  "constraints_preferences": "Sources of truth: phone contacts for relationships; supervisor app for credentials/personal info; JWTs via `<app>.login()` passed as `access_token`. Plus literal task strings. Plus empirically-discovered API corrections.",
+  "progress": "Done = Tier 3 artifacts promoted to Tier 1 (counts, tokens, classifications, exact literals) before being folded away. In Progress = the Tier 2 working set being acted on or built. Blocked = only environment-level blockers.",
+  "done": "",
+  "in_progress": "",
+  "blocked": "",
+  "key_decisions": "Each line: 'Decision: one-clause rationale.' Only the choices that change which Tier 1 state the agent must carry (which app, which filter, which interpretation).",
+  "next_steps": "Numbered list. Each step promotes its result into Tier 1 once produced, then proceeds using Tier 1/2 state. The final step is the terminal call.",
+  "critical_context": "Tier 1: unexpired tokens (one per app), exact task literals, per-entity classifications, API corrections. Tier 2: the immediate working set of IDs. Tier 3 is absent (it has been dropped). Promote lower tiers only if a future step requires them."
+ },
+ "closing_rules": "Every update promotes Tier 3 to Tier 1 once and only once; duplicates are removed. Drop access tokens once the task that needed them is finished. Avoid prose; prefer tokens, IDs, short labels."
+}

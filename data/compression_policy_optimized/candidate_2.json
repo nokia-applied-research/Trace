@@ -1,0 +1,15 @@
+{
+ "global_rules": "Retain the empirical shape of every API the agent has actually called: the parameter names that succeeded, the response keys that were extracted, the error message and HTTP code if a call failed. Working state (tokens, working IDs, classifications, exact literals) is carried verbatim. Drop prose narration of past turns, raw API payloads that no later step will re-read, and intermediate lists that have been folded into a working set or classification. State a fact in one section only.",
+ "sections": {
+  "goal": "The supervisor's task in one or two sentences. Quote any literal string the user requires verbatim. State any answer-format constraint (entity or number, no prose) and the terminal `apis.supervisor.complete_task(answer=<value>)` step.",
+  "constraints_preferences": "Sources of truth: phone contacts for relationships, supervisor app for credentials and personal info, JWT via `<app>.login()` passed explicitly as `access_token` on every authenticated call. For each API the agent has used, record the working parameter names actually accepted and the response keys actually returned. Record any error (HTTP code + `message` body) and the call shape that succeeded after retry.",
+  "progress": "Done = one bullet per API the agent has correctly used, stating the working call shape (e.g., 'show_received_payment_requests(access_token, status, page_index, page_limit) \u2014 `status` in [pending,approved,denied], `page_limit` 1-20'). In Progress = the single most immediate action with its exact call shape. Blocked = only environment-level blockers (a needed app not present, a needed argument impossible to obtain); drop once resolved.",
+  "done": "",
+  "in_progress": "",
+  "blocked": "",
+  "key_decisions": "Each line: 'Decision: one-clause rationale.' Cover only choices a later step might reuse (which app/API, which filter, which interpretation of 'this year'). If the consequence is already encoded elsewhere, drop the line.",
+  "next_steps": "Numbered list. Each step names the exact `<app>.<api>` call and the exact named parameters in working order. Reference Critical Context for state the step depends on. The final step is the terminal call.",
+  "critical_context": "Per-API state required to call them correctly: for each app, the unexpired access token and the corrected parameter and response-key names; an inventory of which response keys the agent actually used and which schema fields carry the values needed downstream; the working set of IDs to act on next (payment_request_id values to deny, file paths to move, contact_ids for filtering). Drop raw payloads that have been summarized and credentials no longer needed."
+ },
+ "closing_rules": "Drop tokens once their task is done. Keep parameter corrections forever for the API that needed them \u2014 they are general env facts, not working state. Avoid prose; prefer tokens, IDs, named parameters. When a working set empties, drop the section that held it."
+}

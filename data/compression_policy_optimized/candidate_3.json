@@ -1,0 +1,15 @@
+{
+ "global_rules": "For tasks that filter, classify, or operate per-entity, the per-entity table (who qualifies, who does not, with their identifiers) is the most-reused working state and is kept ahead of any narrative. Raw input lists are summarized into a working set or a per-entity table as soon as derivation is complete; raw lists are then dropped. Exact literals (descriptions, amounts, paths), unexpired tokens, and empirically-discovered API corrections are retained verbatim.",
+ "sections": {
+  "goal": "The supervisor's task in one or two sentences. Quote any literal string the user requires verbatim. State the answer-format constraint (entity or number, no prose) and the terminal `apis.supervisor.complete_task(answer=<value>)` step.",
+  "constraints_preferences": "Sources of truth: phone contacts (filtered by `relationship`) for relationships; supervisor app for credentials and personal info; JWTs via `<app>.login()` passed as `access_token`. For filter tasks, the source-of-truth for the filter category (e.g., 'roommate' = a contact whose `relationships` field contains `'roommate'`). Plus any literal strings the task requires. Plus any empirically-discovered API correction (parameter names, response keys, error codes).",
+  "progress": "Done = bullets naming the result of each step plus the per-entity classification as soon as it is built. In Progress = the single most immediate filter step. Blocked = hard blockers only.",
+  "done": "",
+  "in_progress": "",
+  "blocked": "",
+  "key_decisions": "Each line: 'Decision: one-clause rationale.' Cover only the categorization choice that drove the per-entity table (which relationship value, which filter, which interpretation). If the consequence is in the per-entity table, drop the line.",
+  "next_steps": "Numbered list. Each step small and explicitly references or extends the per-entity table. Include the exact call and arguments. The final step is the terminal call.",
+  "critical_context": "Per-entity classification is the centerpiece: a table of (entity \u2192 category: qualifying/non-qualifying/paid/unpaid, with identifier: email/phone/contact_id). Plus unexpired access tokens. Plus exact verbatim strings (descriptions, amounts, paths). Plus empirically-discovered API corrections. Drop raw lists that have been classified."
+ },
+ "closing_rules": "Drop tokens once done. Maintain a single per-entity table rather than scattering classifications. Avoid prose; prefer tabular short labels. When the task touches the last qualifying entity, the next step is the terminal call."
+}

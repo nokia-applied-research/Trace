@@ -19,7 +19,7 @@ appworld==0.1.3.post1
 openai>=1.40
 
 # Prompt and summary-policy templating, if you render policies from templates
-# the way data/verifier_prompt_optimization_v1/ does. BSD-3-Clause.
+# the way data/compression_policy_base/ does. BSD-3-Clause.
 jinja2>=3.1
 
 # Token budgeting when assembling contexts. MIT.

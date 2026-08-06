@@ -57,14 +57,15 @@ because the recorded continuation was itself generated from the POST context.
 
 ## Reproduce
 
+Scoring and admissibility run off the frozen files here, with no environment and no
+model:
+
 ```bash
-cd /workspace/trace-v2/motivation && source ollama_env.sh
-P=/workspace/acon/.venv/bin/python
-$P scripts/traindev_rollouts_full.py inventory
-$P scripts/traindev_rollouts_full.py boundaries
-$P scripts/traindev_rollouts_full.py reuse
-$P scripts/traindev_rollouts_full.py run --workers 8     # resumable
-$P scripts/traindev_rollouts_full.py sanity --limit 10
-$P scripts/traindev_rollouts_full.py coverage
-$P scripts/traindev_rollouts_full.py finalize
+python -m trace_cc.collect.checks --data data --collection traindev_rollouts
 ```
+
+Re-collecting the rollouts themselves needs AppWorld and a served model. The stages
+this collection went through were: inventory, build boundaries, reuse what the replay
+pilot already covered, run (resumable), sanity, coverage, finalize. `docs/COLLECTION.md`
+describes each and the adapter contract; `config.json` here records the exact settings
+used.

@@ -34,7 +34,7 @@ from trace_cc.collect import boundaries as B
 EXT = Path('<trajectories>/_ext')
 load = lambda tid: (lambda p: json.loads(p.read_text())['events'] if p.exists() else None)(
     EXT / tid.split('::')[0] / 'trajectories' / (tid.split('::')[1] + '.json'))
-print(B.verify_against('data/traindev_rollouts_full_v1/boundaries.jsonl', load)['ok'])"
+print(B.verify_against('data/traindev_rollouts/boundaries.jsonl', load)['ok'])"
 ```
 
 Result on the source checkout: 590/590 boundaries rebuilt, **0 mismatches**
@@ -63,7 +63,7 @@ p-value in the fourth decimal. The byte-comparison test is what caught it.
 is not redistributed. `trace_cc.collect.runner` provides an equivalent protocol through
 a small adapter interface, but prompt assembly and tool-call formatting differ
 between harnesses, so new rollouts form a **new cohort** rather than a
-re-derivation of the old one. Do not mix them into `traindev_rollouts_full_v1`
+re-derivation of the old one. Do not mix them into `traindev_rollouts`
 and treat the union as one sample. See `docs/COLLECTION.md`.
 
 **Model outputs.** Rollouts were run at temperature 0, but a served LLM is not

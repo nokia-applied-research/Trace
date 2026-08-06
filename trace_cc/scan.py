@@ -1,6 +1,6 @@
 """Full-cohort scan of the frozen collection into plot-ready tables.
 
-Reads ``data/traindev_rollouts_full_v1/{rollouts,boundaries}.jsonl`` and writes
+Reads ``data/traindev_rollouts/{rollouts,boundaries}.jsonl`` and writes
 six CSVs plus a summary JSON. Nothing is resampled and the verifier is imported
 unchanged, so re-running this reproduces the shipped tables byte for byte.
 
@@ -22,7 +22,7 @@ from .verifier import (ERROR_RULES, HORIZONS, refined_error_class,
                        score_boundary_union, step_flags)
 
 
-def load_arms(data_dir, collection="traindev_rollouts_full_v1"):
+def load_arms(data_dir, collection="traindev_rollouts"):
     """{boundary_id: {"PRE": [...], "POST": [...]}} plus the boundary index.
 
     Rollouts carrying a hard ``error`` are dropped: one boundary hit a parser
@@ -62,7 +62,7 @@ def _curves(rows, group, ks):
 
 
 def scan(data_dir="data", out_dir="results/traindev_burden_scan",
-         collection="traindev_rollouts_full_v1", ks=None) -> dict:
+         collection="traindev_rollouts", ks=None) -> dict:
     ks = ks or HORIZONS
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -239,7 +239,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="results/traindev_burden_scan")
-    ap.add_argument("--collection", default="traindev_rollouts_full_v1")
+    ap.add_argument("--collection", default="traindev_rollouts")
     scan(**{"data_dir": (a := ap.parse_args()).data, "out_dir": a.out,
             "collection": a.collection})
 

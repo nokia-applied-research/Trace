@@ -1,12 +1,12 @@
 {
- "_note": "Consolidated W4096 result over the merged v1 + enrichment arms. Read-only; derived from the corrected labels. Never pooled with W2048.",
+ "_note": "Recomputed against causal_labels_corrected_v2.json. Supersedes w4096_consolidated_summary.json. Read-only; derived. Never pooled with W2048.",
  "inputs": {
   "v1_labels_canonical": {
-   "file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
-   "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263",
+   "file": "outputs/bottleneck4096/causal_labels_corrected_v2.json",
+   "sha256": "9afb178ed92bc714fcbd89e9ee0cc5ef227bba63d416d150fdab7c84cf027c68",
    "supersedes": {
-    "file": "outputs/bottleneck4096/causal_labels.json",
-    "sha256": "e743520280b51e35bc6d47090aac0ecc23d9949fff894dce6a35f5f411ef8c32"
+    "file": "outputs/bottleneck4096/causal_labels_corrected_v1.json",
+    "sha256": "87f09f3f847ce7e774f1075a069142bbc6f65a3044edd0e16b65b52d1ca1a263"
    }
   },
   "v1_summary_canonical": {
@@ -30,7 +30,7 @@
    "protocol_4096_enrichment_v1 (frozen at 8d738cd)",
    "infoloss_reaudit_v2 (frozen at e051037, deliberately unexecuted)"
   ],
-  "commit": "23b763cac3b9b27ff9009d14f6e231d03bb79ff9"
+  "commit": "25236c5d9bf357f898e94f85c439d6de2d0659b9"
  },
  "scope": {
   "unique_trajectories": 14,
@@ -61,43 +61,44 @@
  ],
  "primary_positives_exercised_bad_compactions": {
   "definition": "BAD COMPACTION = EXECUTION_TAX UNION STATE_CORRUPTION, i.e. a defect that was actually exercised. LATENT is excluded from the primary positive set.",
-  "count": 5,
-  "EXECUTION_TAX": 3,
+  "count": 6,
+  "EXECUTION_TAX": 4,
   "STATE_CORRUPTION": 2,
   "items": [
    {
     "trajectory": "openclaw_inj_easy_s1::6ea6792_2",
     "compaction": 3,
     "mechanism": "false_execution_model_lesson",
-    "subtype": null,
     "effect": "EXECUTION_TAX"
    },
    {
     "trajectory": "openclaw_inj_hard_s1::6104387_2",
     "compaction": 5,
     "mechanism": "call_signature_corruption",
-    "subtype": null,
     "effect": "STATE_CORRUPTION"
    },
    {
     "trajectory": "openclaw_inj_med_s2::ce359b5_3",
-    "compaction": "2-3 (steps 17, 22)",
+    "compaction": 2,
     "mechanism": "live_state_not_addressable",
-    "subtype": null,
+    "effect": "EXECUTION_TAX"
+   },
+   {
+    "trajectory": "openclaw_inj_med_s2::ce359b5_3",
+    "compaction": 3,
+    "mechanism": "live_state_not_addressable",
     "effect": "EXECUTION_TAX"
    },
    {
     "trajectory": "openclaw_inj_hard_s2::b0a8eae_3",
     "compaction": 2,
     "mechanism": "live_state_not_addressable",
-    "subtype": "completed_state_reverted_to_pending",
     "effect": "EXECUTION_TAX"
    },
    {
     "trajectory": "openclaw_inj_hard_s2::22cc237_3",
     "compaction": 3,
     "mechanism": "collection_to_prose_or_count",
-    "subtype": null,
     "effect": "STATE_CORRUPTION"
    }
   ]
@@ -180,7 +181,7 @@
   "false_execution_model_lesson / EXECUTION_TAX": 1,
   "token_rewrite + contradictory_copies / LATENT": 1,
   "call_signature_corruption / STATE_CORRUPTION": 1,
-  "live_state_not_addressable / EXECUTION_TAX": 2,
+  "live_state_not_addressable / EXECUTION_TAX": 3,
   "live_state_not_addressable / LATENT": 1,
   "None / LATENT": 2,
   "collection_to_prose_or_count / STATE_CORRUPTION": 1
@@ -229,10 +230,29 @@
   "superseded_because": "it counted only trajectory-causal compactions, which misses bad compactions that imposed real execution cost and were then recovered. That is exactly the blind spot of trajectory reward that this work exists to expose.",
   "current_rule": "primary positives are exercised bad compactions (EXECUTION_TAX union STATE_CORRUPTION)",
   "state": {
-   "exercised_bad_compactions": 5,
+   "exercised_bad_compactions": 6,
    "sufficient_to_train_or_validate_a_general_verifier": false,
-   "sufficient_to_start_an_automatic_candidate_attributor": true
+   "sufficient_to_start_an_automatic_candidate_attributor": true,
+   "note": "raised from 5 to 6 by the ce359b5_3 split; the gate conclusion is unchanged."
   }
  },
- "next_step": "do NOT collect more rollouts first. Implement an automatic screen and run it over all 198 compactions in the cohort, using the 5 bad compactions, the LATENT defects and the explicit POLICY negatives as the development set. The screen emits candidate evidence chains; humans review the hits plus a random sample of misses."
+ "next_step": "do NOT collect more rollouts first. Implement an automatic screen and run it over all 198 compactions in the cohort, using the 5 bad compactions, the LATENT defects and the explicit POLICY negatives as the development set. The screen emits candidate evidence chains; humans review the hits plus a random sample of misses.",
+ "_correction_v2": {
+  "supersedes": {
+   "file": "outputs/bottleneck4096/w4096_consolidated_summary.json",
+   "sha256": "03c7d5cb22e8a441079a0dfac75f288cae6dd3b37456925ff90df01bd5e5473f"
+  },
+  "reason": "ce359b5_3's defect record carried the string compaction index '2-3 (steps 17, 22)'. It is now two integer records at compactions 2 and 3, verified by AST analysis of the trajectory: each compaction absorbed a DIFFERENT set of live bindings (steps 1-15 versus steps 16-20) and each independently triggered NameError guesses and a rebuild.",
+  "count_impact": {
+   "EXECUTION_TAX": "3 -> 4",
+   "exercised_bad_compactions": "5 -> 6",
+   "defect_records": "10 -> 11 (v1 arm)",
+   "STATE_CORRUPTION": "unchanged at 1"
+  },
+  "downstream_unchanged": "the three construct checks were regenerated; the burden and signature arms reproduce their previous numbers exactly, because their temporary expansion map had already treated this as two boundaries. Only the replay verifier's construct check gains the case it had been silently dropping."
+ },
+ "data_quality": {
+  "non_integer_compaction_indices": 0,
+  "note": "all defect records now carry an integer compaction index, so no downstream expansion map is required. The empty CE359_MAP hooks in the two analysis scripts are kept for provenance."
+ }
 }
